@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ПРОФЕСІОНАЛ — Преміум-підписки в Україні зі знижкою до 83%</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040914',
+                            900: '#091124',
+                            800: '#101d3a',
+                            700: '#192b52',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #040914;
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(10, 19, 39, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(125, 211, 252, 0.16);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 16px 40px -18px rgba(2, 6, 23, 0.75);
+        }
+        .decor-frame {
+            position: relative;
+            border: 1px solid rgba(125, 211, 252, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px -24px rgba(14, 165, 233, 0.28);
+        }
+        .decor-frame::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), transparent 45%, rgba(16, 185, 129, 0.3));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .hero-glow {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.25), transparent 48%),
+                radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.18), transparent 45%),
+                radial-gradient(circle at 50% 95%, rgba(99, 102, 241, 0.15), transparent 55%);
+        }
+        @keyframes floatOrbA {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(28px, -18px) scale(1.08); }
+        }
+        @keyframes floatOrbB {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-24px, 16px) scale(1.06); }
+        }
+        @keyframes floatTile1 {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes floatTile2 {
+            0%, 100% { transform: translateY(0px) rotate(3deg); }
+            50% { transform: translateY(-12px) rotate(-2deg); }
+        }
+        .ambient-orb-a {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.20), transparent 70%);
+            top: -90px;
+            left: -70px;
+            pointer-events: none;
+            animation: floatOrbA 11s ease-in-out infinite;
+        }
+        .ambient-orb-b {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 70%);
+            bottom: -90px;
+            right: -60px;
+            pointer-events: none;
+            animation: floatOrbB 13s ease-in-out infinite;
+        }
+        .float-tile-slow {
+            animation: floatTile1 5.5s ease-in-out infinite;
+        }
+        .float-tile-fast {
+            animation: floatTile2 4.6s ease-in-out infinite;
+        }
+        .service-card {
+            background: linear-gradient(180deg, rgba(14, 25, 50, 0.94) 0%, rgba(8, 15, 32, 0.98) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .service-card:hover {
+            border-color: rgba(56, 189, 248, 0.55);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px -12px rgba(14, 165, 233, 0.28);
+        }
+        .service-card.selected {
+            border-color: #10b981;
+            background: linear-gradient(165deg, rgba(16, 185, 129, 0.16), rgba(9, 17, 36, 0.98));
+            box-shadow: 0 14px 34px -10px rgba(16, 185, 129, 0.42);
+        }
+        .crm-draggable-row.dragging {
+            opacity: 0.45;
+        }
+        .crm-draggable-row.drag-over {
+            border-top: 2px solid #10b981;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040914;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #192b52;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950 pb-24 lg:pb-12">
+
+    <!-- ===================================================================== -->
+    <!-- ВЕРХНЯ ФІКСОВАНА ПАНЕЛЬ НАВІГАЦІЇ (КНОПКИ ЧІТКО НА МІСЦІ)             -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 glass-card border-b border-white/10 w-full">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Логотип -->
+            <button type="button" onclick="switchView('store')" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-sky-400 via-cyan-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-sky-500/25 shrink-0">
+                    <i data-lucide="zap" class="w-5 h-5 text-slate-950 fill-slate-950"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-black text-sm sm:text-lg tracking-tight text-white block">ПРОФЕСІОНАЛ</span>
+                    <span class="text-[10px] text-sky-300 font-semibold hidden sm:block">Усі преміум підписки в одному місці</span>
+                </div>
+            </button>
+
+            <!-- Навігаційні посилання -->
+            <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
+                <a href="#catalog-section" onclick="switchView('store')" class="hover:text-sky-400 transition-colors">Каталог сервісів</a>
+                <a href="#advantages" onclick="switchView('store')" class="hover:text-sky-400 transition-colors">Переваги</a>
+                <a href="#how-it-works" onclick="switchView('store')" class="hover:text-sky-400 transition-colors">Як це працює</a>
+                <a href="#reviews" onclick="switchView('store')" class="hover:text-sky-400 transition-colors">Відгуки</a>
+                <a href="#faq" onclick="switchView('store')" class="hover:text-sky-400 transition-colors">Питання</a>
+            </nav>
+
+            <!-- Кнопки праворуч (закріплені, не роз'їжджаються на жодному екрані) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" id="btn-store-view" onclick="switchView('store')" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-navy-800 text-slate-200 hover:bg-navy-700 border border-white/10 transition-all">
+                    ← На головну
+                </button>
+                <button type="button" onclick="openContactsModal()" class="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all flex items-center gap-1.5" title="Усі канали зв'язку: Telegram, Instagram, Facebook, TikTok, Gmail">
+                    <i data-lucide="send" class="w-3.5 h-3.5 text-sky-400"></i>
+                    <span class="hidden sm:inline">Зв'язок</span>
+                </button>
+                <button type="button" onclick="openClientPortal()" class="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition-all flex items-center gap-1.5">
+                    <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                    <span id="client-nav-label">Мої підписки</span>
+                </button>
+                <!-- ВАШ ЗАХИЩЕНИЙ КАБІНЕТ ВЛАСНИКА (PIN: 7777) -->
+                <button type="button" id="btn-crm-view" onclick="openPinModal()" title="Приватний кабінет власника" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-extrabold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 transition-all flex items-center gap-1.5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span>Кабінет</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- БАНЕР РЕФЕРАЛЬНОГО ЗАПРОШЕННЯ -->
+    <div id="ref-welcome-banner" class="hidden bg-emerald-500/15 border-b border-emerald-500/30 px-4 py-2 text-center text-xs font-bold text-emerald-200">
+        🎁 Вас запросив <span id="ref-welcome-name" class="text-white underline"></span> — бонус закріплено за вашим замовленням!
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ГОЛОВНА ВІТРИНА МАГАЗИНУ («ПРОФЕСІОНАЛ»)                             -->
+    <!-- ===================================================================== -->
+    <main id="store-view" class="flex-1 w-full">
+        <!-- HERO-БЛОК З АНІМАЦІЙНИМ ФОНОМ ТОПОВИХ ПІДПИСОК -->
+        <section class="hero-glow border-b border-white/10 pt-8 pb-12 sm:pt-12 sm:pb-16">
+            <div class="ambient-orb-a"></div>
+            <div class="ambient-orb-b"></div>
+
+            <!-- АНІМАЦІЙНИЙ ФОН ІЗ ПЛАВАЮЧИМИ ІКОНКАМИ ТОПОВИХ СЕРВІСІВ -->
+            <div id="hero-animated-backdrop" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden opacity-25"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+                <!-- Ліва частина: головний заголовок, переваги та швидкий старт -->
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>ПРОФЕСІОНАЛ • ВСІ ПРЕМІУМ ПІДПИСКИ В ОДНОМУ МІСЦІ</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[50px] font-black text-white tracking-tight leading-[1.08]">
+                        Усі топові підписки <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">в одному місці • до −83%</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Sweet.TV, MEGOGO, Київстар ТБ, Лайф ТБ, Водафон ТБ, Netflix 4K, YouTube Premium, Spotify, ChatGPT Plus, Gemini, Claude та ще 21 сервіс. Офіційне підключення на ваш акаунт або номер за 5 хвилин.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                        <a href="#catalog-section" class="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/25 transition-all">
+                            Обрати підписки →
+                        </a>
+                        <button type="button" onclick="applyPreset(['youtube','chatgpt','sweettv'])" class="px-5 py-3.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/35 font-bold text-sm transition-all">
+                            🔥 Хіт-комбо: YT + ChatGPT + Sweet.TV
+                        </button>
+                    </div>
+
+                    <!-- Швидкі показники вигоди -->
+                    <div class="grid grid-cols-3 gap-2.5 pt-2 max-w-lg mx-auto lg:mx-0">
+                        <div class="glass-card rounded-2xl p-3 text-center">
+                            <div class="text-lg sm:text-xl font-black text-emerald-400">до 83%</div>
+                            <div class="text-[11px] text-slate-400">економії щомісяця</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-3 text-center">
+                            <div class="text-lg sm:text-xl font-black text-sky-400">2–5 хв</div>
+                            <div class="text-[11px] text-slate-400">швидка активація</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-3 text-center">
+                            <div class="text-lg sm:text-xl font-black text-white">32 сервіси</div>
+                            <div class="text-[11px] text-slate-400">завжди в наявності</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Права частина: інтерактивне візуальне прев'ю + живий чек економії -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card decor-frame rounded-3xl p-4 sm:p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div>
+                                <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">Живий чек економії за місяць</div>
+                                <div class="text-sm font-black text-white">Спільний доступ без переплат</div>
+                            </div>
+                            <span id="hero-check-badge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-black">−887 ₴/міс</span>
+                        </div>
+
+                        <!-- Динамічний порівняльний чек з актуальних цін каталогу -->
+                        <div id="hero-dynamic-check" class="bg-navy-950/90 border border-white/10 rounded-2xl p-3.5 space-y-2 text-xs"></div>
+
+                        <button type="button" onclick="applyPreset(['youtube','chatgpt','sweettv'])" class="w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/30 font-extrabold text-xs transition-all">
+                            ⚡ Підключити цей набір у 1 клік
+                        </button>
+
+                        <!-- Центральний мобільний макет з анімованими неоновими іконками музики, відео та ШІ -->
+                        <div class="relative rounded-2xl bg-gradient-to-br from-navy-900 via-[#091833] to-navy-950 border border-sky-400/25 p-3.5 overflow-hidden">
+                            <div class="grid grid-cols-3 items-center gap-2">
+                                <div class="flex flex-col items-center gap-2.5">
+                                    <button type="button" onclick="applyPreset(['spotify','ytmusic'])" class="float-tile-slow w-11 h-11 rounded-2xl bg-purple-950/90 border border-fuchsia-400/60 shadow-[0_0_20px_rgba(217,70,239,0.4)] flex items-center justify-center text-fuchsia-300 hover:scale-110 transition-transform" title="Музика">
+                                        <i data-lucide="music" class="w-5 h-5"></i>
+                                    </button>
+                                    <button type="button" onclick="applyPreset(['netflix','megogo','sweettv'])" class="float-tile-fast w-11 h-11 rounded-2xl bg-emerald-950/90 border border-emerald-400/60 shadow-[0_0_20px_rgba(16,185,129,0.4)] flex items-center justify-center text-emerald-300 hover:scale-110 transition-transform" title="Кіно і ТБ">
+                                        <i data-lucide="play" class="w-5 h-5 fill-emerald-300/30"></i>
+                                    </button>
+                                </div>
+
+                                <div class="mx-auto w-28 rounded-[20px] bg-slate-950 border-2 border-sky-400/60 p-2 shadow-[0_0_32px_rgba(56,189,248,0.32)]">
+                                    <div class="w-8 h-1 bg-slate-700 rounded-full mx-auto mb-1.5"></div>
+                                    <div class="rounded-xl bg-gradient-to-b from-sky-500/20 to-navy-900 border border-white/10 p-1.5 space-y-1 text-center">
+                                        <div class="text-[8px] font-black tracking-wide text-sky-300">ПРОФЕСІОНАЛ</div>
+                                        <div class="grid grid-cols-3 gap-1">
+                                            <span class="h-4 rounded bg-red-500/25 border border-red-400/30 flex items-center justify-center text-[8px] font-black text-red-300">YT</span>
+                                            <span class="h-4 rounded bg-emerald-500/25 border border-emerald-400/30 flex items-center justify-center text-[8px] font-black text-emerald-300">AI</span>
+                                            <span class="h-4 rounded bg-amber-500/25 border border-amber-400/30 flex items-center justify-center text-[8px] font-black text-amber-300">TV</span>
+                                        </div>
+                                        <div class="text-[8px] text-slate-300 font-semibold">Видача за 5 хв</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col items-center gap-2.5">
+                                    <button type="button" onclick="applyPreset(['youtube','appletv'])" class="float-tile-fast w-11 h-11 rounded-2xl bg-indigo-950/90 border border-sky-400/60 shadow-[0_0_20px_rgba(56,189,248,0.4)] flex items-center justify-center text-sky-300 hover:scale-110 transition-transform" title="Стрімінг">
+                                        <i data-lucide="tv" class="w-5 h-5"></i>
+                                    </button>
+                                    <button type="button" onclick="applyPreset(['chatgpt','gemini','claude'])" class="float-tile-slow w-11 h-11 rounded-2xl bg-cyan-950/90 border border-cyan-400/60 shadow-[0_0_20px_rgba(34,211,238,0.4)] flex items-center justify-center text-cyan-300 hover:scale-110 transition-transform" title="Штучний інтелект">
+                                        <i data-lucide="brain" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Швидка сітка популярних сервісів із логотипами -->
+                        <div class="grid grid-cols-4 gap-2" id="hero-quick-apps"></div>
+
+                        <div class="rounded-2xl bg-gradient-to-r from-sky-500/15 via-cyan-500/15 to-emerald-500/15 border border-sky-400/30 px-3.5 py-2 text-center text-[11px] font-black tracking-wide text-sky-200">
+                            ВИГОДА ДЛЯ ВАС • ЗАВЖДИ ЧЕСНО ТА НАДІЙНО
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- РЕКЛАМНИЙ / ПАРТНЕРСЬКИЙ БАНЕР #1 (КЕРУЄТЬСЯ З КАБІНЕТУ ВЛАСНИКА)  -->
+        <!-- ================================================================= -->
+        <section id="promo-slot-top" class="max-w-7xl mx-auto px-3 sm:px-6 pt-6"></section>
+
+        <!-- ================================================================= -->
+        <!-- БЛОК ШВИДКОГО ПІДБОРУ ЗА ЦІЛЯМИ ТА ГОТОВІ КОМБО-ПАКЕТИ            -->
+        <!-- ================================================================= -->
+        <section class="max-w-7xl mx-auto px-3 sm:px-6 pt-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Зручний підбір</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Для чого вам потрібна підписка?</h2>
+                </div>
+                <span class="text-xs text-slate-400">Оберіть сценарій або готовий комбо-набір зі знижкою до −15%</span>
+            </div>
+
+            <!-- 4 картки сценаріїв (як на Worthysub) -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <button type="button" onclick="filterCategory('ai'); document.getElementById('catalog-section').scrollIntoView({behavior:'smooth'})" class="glass-card hover:border-sky-400/50 rounded-2xl p-4 text-left space-y-2 transition-all group">
+                    <div class="flex items-center justify-between">
+                        <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center"><i data-lucide="cpu" class="w-4 h-4"></i></span>
+                        <span class="text-xs font-bold text-sky-400 group-hover:translate-x-0.5 transition-transform">Дивитись →</span>
+                    </div>
+                    <div class="font-black text-white text-sm">Для роботи та ШІ</div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">ChatGPT Plus, Claude, Gemini, Cursor, Canva Pro та офісні інструменти.</p>
+                </button>
+
+                <button type="button" onclick="filterCategory('video'); document.getElementById('catalog-section').scrollIntoView({behavior:'smooth'})" class="glass-card hover:border-emerald-400/50 rounded-2xl p-4 text-left space-y-2 transition-all group">
+                    <div class="flex items-center justify-between">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="film" class="w-4 h-4"></i></span>
+                        <span class="text-xs font-bold text-emerald-400 group-hover:translate-x-0.5 transition-transform">Дивитись →</span>
+                    </div>
+                    <div class="font-black text-white text-sm">Для кіно, серіалів і ТБ</div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">Netflix 4K, Sweet.TV, MEGOGO, Київстар ТБ, Лайф ТБ та Apple TV+.</p>
+                </button>
+
+                <button type="button" onclick="filterCategory('music'); document.getElementById('catalog-section').scrollIntoView({behavior:'smooth'})" class="glass-card hover:border-fuchsia-400/50 rounded-2xl p-4 text-left space-y-2 transition-all group">
+                    <div class="flex items-center justify-between">
+                        <span class="w-9 h-9 rounded-xl bg-fuchsia-500/15 text-fuchsia-400 flex items-center justify-center"><i data-lucide="headphones" class="w-4 h-4"></i></span>
+                        <span class="text-xs font-bold text-fuchsia-400 group-hover:translate-x-0.5 transition-transform">Дивитись →</span>
+                    </div>
+                    <div class="font-black text-white text-sm">Для музики та YouTube</div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">Відео без реклами у фоні, офлайн-завантаження, Spotify та Apple Music.</p>
+                </button>
+
+                <button type="button" onclick="applyPreset(['duolingo','googleone','surfshark'])" class="glass-card hover:border-amber-400/50 rounded-2xl p-4 text-left space-y-2 transition-all group">
+                    <div class="flex items-center justify-between">
+                        <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-4 h-4"></i></span>
+                        <span class="text-xs font-bold text-amber-400 group-hover:translate-x-0.5 transition-transform">Обрати −10% →</span>
+                    </div>
+                    <div class="font-black text-white text-sm">Навчання, хмара та VPN</div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">Super Duolingo без обмежень, 2 ТБ у хмарі Google/Apple та безлімітний VPN.</p>
+                </button>
+            </div>
+
+            <!-- Готові вигідні комбо в 1 клік -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mr-1">Готові комбо:</span>
+                <button type="button" onclick="applyPreset(['youtube','spotify'])" class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-white/10 text-xs font-bold text-slate-200 transition-all">🎧 Музика + Відео (−10%)</button>
+                <button type="button" onclick="applyPreset(['chatgpt','claude','perplexity'])" class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-white/10 text-xs font-bold text-slate-200 transition-all">🤖 Усі топові ШІ (−10%)</button>
+                <button type="button" onclick="applyPreset(['sweettv','megogo','netflix'])" class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-white/10 text-xs font-bold text-slate-200 transition-all">🍿 Сімейний кінозал (−10%)</button>
+                <button type="button" onclick="applyPreset(['youtube','chatgpt','canva','surfshark'])" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-xs font-extrabold text-emerald-300 transition-all">💎 Максимум для фрілансу (−15%)</button>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- КАТАЛОГ ПІДПИСОК ТА РОЗУМНИЙ КОШИК ВИГОДИ                         -->
+        <!-- ================================================================= -->
+        <section id="catalog-section" class="max-w-7xl mx-auto px-3 sm:px-6 py-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Усі сервіси в наявності</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Оберіть потрібні підписки</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Натискайте на логотип або картку — знижка за комбо та термін застосується автоматично</p>
+                </div>
+
+                <div class="relative w-full md:w-72">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="service-search" oninput="renderServices()" placeholder="Знайти (Sweet.TV, Netflix, Spotify...)" class="w-full bg-navy-900 border border-white/10 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-400">
+                </div>
+            </div>
+
+            <!-- Вкладки категорій -->
+            <div class="flex flex-wrap gap-2 mb-6" id="category-filters">
+                <button type="button" onclick="filterCategory('all')" data-cat="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition-all">Усі сервіси (32)</button>
+                <button type="button" onclick="filterCategory('video')" data-cat="video" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-navy-800 border border-white/10 transition-all">🎬 Кіно і ТБ</button>
+                <button type="button" onclick="filterCategory('music')" data-cat="music" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-navy-800 border border-white/10 transition-all">🎵 Музика</button>
+                <button type="button" onclick="filterCategory('ai')" data-cat="ai" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-navy-800 border border-white/10 transition-all">🤖 Нейромережі (AI)</button>
+                <button type="button" onclick="filterCategory('work')" data-cat="work" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-navy-800 border border-white/10 transition-all">💼 Робота, Хмара, VPN, Ігри</button>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                <!-- Сітка карток (ліва колонка) -->
+                <div class="lg:col-span-8">
+                    <div id="services-grid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+                </div>
+
+                <!-- Права колонка: преміальний кошик замовлення -->
+                <div id="calculator-box" class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+                    <div class="glass-card rounded-3xl p-5 border-emerald-500/35 shadow-2xl space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400">
+                                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-black text-white text-sm">Ваше замовлення</h3>
+                                    <p class="text-[11px] text-slate-400">2+ сервіси = −10%, 4+ = −15%</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="clearSelection()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-400">Очистити</button>
+                        </div>
+
+                        <!-- Термін підписки -->
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1.5">Оберіть період дії:</label>
+                            <div class="grid grid-cols-4 gap-1.5" id="duration-buttons">
+                                <button type="button" onclick="setDuration(1)" data-months="1" class="dur-btn py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">1 міс.</button>
+                                <button type="button" onclick="setDuration(3)" data-months="3" class="dur-btn py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10">3 міс.<span class="block text-[9px] text-emerald-400">-5%</span></button>
+                                <button type="button" onclick="setDuration(6)" data-months="6" class="dur-btn py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10">6 міс.<span class="block text-[9px] text-emerald-400">-10%</span></button>
+                                <button type="button" onclick="setDuration(12)" data-months="12" class="dur-btn py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10">12 міс.<span class="block text-[9px] text-emerald-400">-15%</span></button>
+                            </div>
+                        </div>
+
+                        <!-- Список обраних сервісів -->
+                        <div id="selected-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+
+                        <!-- Підказка комбо-вигоди -->
+                        <div id="upsell-box" class="hidden bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3 space-y-2">
+                            <div class="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span id="upsell-title">Додайте ще 1 сервіс для знижки!</span>
+                            </div>
+                            <div id="upsell-suggestions" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <!-- Підсумок розрахунку -->
+                        <div class="bg-navy-950/90 rounded-2xl p-4 border border-white/10 space-y-2 text-xs">
+                            <div class="flex justify-between text-slate-400">
+                                <span>Ціна в офіційних магазинах:</span>
+                                <span id="calc-official" class="line-through">0 грн</span>
+                            </div>
+                            <div id="calc-discount-row" class="hidden flex justify-between text-emerald-400 font-bold">
+                                <span id="calc-discount-label">Комбо-знижка:</span>
+                                <span id="calc-discount-val">-0 грн</span>
+                            </div>
+                            <div class="flex justify-between items-baseline pt-2 border-t border-white/10">
+                                <span class="font-bold text-white">Разом до сплати:</span>
+                                <span id="calc-total" class="text-2xl font-black text-emerald-400">0 грн</span>
+                            </div>
+                            <div class="bg-emerald-500/15 border border-emerald-500/30 rounded-xl px-3 py-1.5 flex items-center justify-between text-emerald-300 font-extrabold">
+                                <span>Ваша чиста економія:</span>
+                                <span id="calc-savings">0 грн</span>
+                            </div>
+                        </div>
+
+                        <button type="button" id="btn-checkout" onclick="openCheckoutModal()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Оформити замовлення</span>
+                        </button>
+                        <button type="button" onclick="quickOrderViaTelegram()" class="w-full py-2.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/30 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                            <i data-lucide="send" class="w-3.5 h-3.5 text-sky-400"></i>
+                            <span>Написати в TG з готовим текстом</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- РЕКЛАМНИЙ / ПАРТНЕРСЬКИЙ БЛОК #2 (ДОДАТКОВИЙ ДОХІД З РЕКЛАМИ)      -->
+        <!-- ================================================================= -->
+        <section id="promo-slot-bottom" class="max-w-7xl mx-auto px-3 sm:px-6 pb-12"></section>
+
+        <!-- ================================================================= -->
+        <!-- ПЕРЕВАГИ СЕРВІСУ                                                  -->
+        <!-- ================================================================= -->
+        <section id="advantages" class="max-w-7xl mx-auto px-3 sm:px-6 pb-14">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card rounded-3xl p-5 space-y-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">Безпека акаунту</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Підключаємо на ваш особистий акаунт або номер телефону. Ваші плейлисти, історія та файли залишаються тільки у вас.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-5 space-y-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">Миттєва активація</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Оформлення та видача доступу займають у середньому 5 хвилин після оплати без черг і очікування.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-5 space-y-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                        <i data-lucide="wallet" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">Без автосписань</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Ви сплачуєте лише обраний період. Жодних несподіваних списань з вашої банківської картки.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-5 space-y-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="headphones" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">Гарантія та підтримка</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Підтримка в Telegram на зв'язку щодня та гарантує стабільну роботу підписки весь оплачений строк.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- ЯК ЦЕ ПРАЦЮЄ (3 ПРОСТІ КРОКИ)                                     -->
+        <!-- ================================================================= -->
+        <section id="how-it-works" class="max-w-7xl mx-auto px-3 sm:px-6 pb-14 space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Простий процес</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">Як отримати підписку за 3 кроки</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="glass-card rounded-3xl p-6 space-y-3">
+                    <span class="w-8 h-8 rounded-xl bg-sky-400 text-slate-950 font-black flex items-center justify-center text-sm">1</span>
+                    <h3 class="text-base font-black text-white">Оберіть сервіс і термін</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Додайте одну або кілька підписок у кошик, оберіть період (1, 3, 6 або 12 місяців) та подивіться точну суму економії.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 space-y-3">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-400 text-slate-950 font-black flex items-center justify-center text-sm">2</span>
+                    <h3 class="text-base font-black text-white">Оплатіть зручним способом</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Вкажіть пошту чи номер для підключення та оплатіть замовлення через Моно Банку, картку українського банку або USDT.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 space-y-3">
+                    <span class="w-8 h-8 rounded-xl bg-sky-400 text-slate-950 font-black flex items-center justify-center text-sm">3</span>
+                    <h3 class="text-base font-black text-white">Користуйтеся преміумом</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">За 2–5 хвилин ви отримаєте запрошення або активацію тарифу. Відстежувати залишок днів завжди можна в розділі «Мої підписки».</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- ВІДГУКИ КЛІЄНТІВ                                                  -->
+        <!-- ================================================================= -->
+        <section id="reviews" class="max-w-7xl mx-auto px-3 sm:px-6 pb-14 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Довіра користувачів</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Що кажуть клієнти після підключення</h2>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-extrabold">
+                    <span>★★★★★ 4.9 / 5</span>
+                    <span class="text-slate-400 font-semibold">• Швидка видача щодня</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="glass-card rounded-3xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="text-amber-400 text-xs font-black tracking-wider">★★★★★</div>
+                        <span class="text-[11px] font-bold text-sky-300 bg-sky-500/10 px-2.5 py-0.5 rounded-full">YouTube + ChatGPT</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        «Підключив YouTube Premium на свій основний Gmail і взяв ChatGPT Plus — вийшло в рази дешевше, ніж платити напряму. Прийшло запрошення буквально за 4 хвилини».
+                    </p>
+                    <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+                        <span class="font-bold text-white">Артем Мельник</span>
+                        <span class="text-slate-400">Київ • @artem_k</span>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="text-amber-400 text-xs font-black tracking-wider">★★★★★</div>
+                        <span class="text-[11px] font-bold text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">Sweet.TV + Spotify</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        «Дуже зручно, що не треба передавати паролі від акаунтів і немає прихованих автосписань. Взяла комбо на 3 місяці зі знижкою — усе працює стабільно на телевізорі й телефоні».
+                    </p>
+                    <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+                        <span class="font-bold text-white">Дарина Коваленко</span>
+                        <span class="text-slate-400">Дніпро • @daryna_ua</span>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="text-amber-400 text-xs font-black tracking-wider">★★★★★</div>
+                        <span class="text-[11px] font-bold text-purple-300 bg-purple-500/10 px-2.5 py-0.5 rounded-full">Netflix 4K + Canva</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        «Окремий профіль Netflix 4K зі своїм PIN-кодом і Canva Pro для роботи. Менеджер відповів одразу в Telegram і допоміг за пару хвилин. Рекомендую знайомим».
+                    </p>
+                    <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+                        <span class="font-bold text-white">Назар Ткаченко</span>
+                        <span class="text-slate-400">Львів • @nazar_lv</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- РЕФЕРАЛЬНА ПРОГРАМА                                               -->
+        <!-- ================================================================= -->
+        <section class="max-w-7xl mx-auto px-3 sm:px-6 pb-14">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-emerald-500/25 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-extrabold">
+                            🎁 Реферальна програма
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-black text-white">Діліться посиланням з друзями та отримуйте бонуси</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Впишіть свій нік у Telegram, скопіюйте персональне посилання та надішліть друзям — система автоматично закріпить бонусні дні за вашим акаунтом.
+                        </p>
+                    </div>
+
+                    <div class="w-full lg:w-[440px] bg-navy-950/90 border border-white/10 rounded-2xl p-4 space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Ваш Telegram-нік:</label>
+                            <input type="text" id="ref-my-nick" oninput="updateReferralPreview()" placeholder="Наприклад: alex_ua" class="w-full bg-navy-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="ref-generated-link" readonly class="w-full bg-navy-900 border border-white/10 rounded-xl px-3 py-2 text-[11px] text-emerald-300 font-mono">
+                            <button type="button" onclick="copyReferralLink()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shrink-0 transition-all">
+                                Копіювати
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- ЧАСТІ ЗАПИТАННЯ (FAQ)                                             -->
+        <!-- ================================================================= -->
+        <section id="faq" class="max-w-4xl mx-auto px-3 sm:px-6 pb-10 space-y-4">
+            <div class="text-center space-y-1.5">
+                <h2 class="text-2xl font-black text-white">Часті запитання</h2>
+                <p class="text-xs text-slate-400">Відповіді на популярні питання перед оформленням</p>
+            </div>
+
+            <div class="space-y-2.5">
+                <details class="glass-card rounded-2xl p-4" open>
+                    <summary class="font-bold text-sm text-white cursor-pointer flex items-center justify-between">
+                        <span>Чи потрібно давати пароль від мого Google або Apple акаунту?</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-sky-400"></i>
+                    </summary>
+                    <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                        Ні, пароль передавати не потрібно. Ми надсилаємо офіційне запрошення на вашу пошту або активуємо підписку за номером телефону. Усі ваші дані залишаються приватними.
+                    </p>
+                </details>
+
+                <details class="glass-card rounded-2xl p-4">
+                    <summary class="font-bold text-sm text-white cursor-pointer flex items-center justify-between">
+                        <span>Як швидко активується підписка після оплати?</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-sky-400"></i>
+                    </summary>
+                    <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                        У середньому за 2–5 хвилин після підтвердження оплати. Ви отримаєте сповіщення в Telegram та інструкцію для входу.
+                    </p>
+                </details>
+
+                <details class="glass-card rounded-2xl p-4">
+                    <summary class="font-bold text-sm text-white cursor-pointer flex items-center justify-between">
+                        <span>Чи діє гарантія на весь термін підписки?</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-sky-400"></i>
+                    </summary>
+                    <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                        Так, на весь оплачений період діє повна гарантія підтримки та безкоштовного перепідключення у разі технічного збою.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ЗАТИШНИЙ ДЕКОРАТИВНИЙ БЛОК ПРИВІТНОСТІ ДЛЯ ПОСТІЙНИХ КЛІЄНТІВ -->
+        <section class="max-w-7xl mx-auto px-3 sm:px-6 pb-12">
+            <div class="glass-card decor-frame rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-navy-900/95 via-[#0b1b3a] to-navy-900/95 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">✨ Комфорт, до якого хочеться повертатися</div>
+                    <h3 class="text-base sm:text-lg font-black text-white">Прозорі ціни, швидка видача без зайвих слів та турбота про ваш час</h3>
+                    <p class="text-xs text-slate-300">Постійні клієнти можуть легко перевіряти залишок днів у «Моїх підписках», комбінувати сервіси та отримувати бонуси за запрошення друзів.</p>
+                </div>
+                <button type="button" onclick="openClientPortal()" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-extrabold text-xs shrink-0 transition-all">
+                    Перевірити мої підписки →
+                </button>
+            </div>
+        </section>
+
+        <!-- ПІДВАЛ САЙТУ (FOOTER) З УСІМА СОЦМЕРЕЖАМИ ТА ПОШТОЮ -->
+        <footer class="border-t border-white/10 bg-navy-950/90 py-8 px-3 sm:px-6">
+            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-5 text-xs text-slate-400">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-emerald-500 flex items-center justify-center text-slate-950 font-black">⚡</div>
+                    <div>
+                        <div class="font-black text-white">ПРОФЕСІОНАЛ • Преміум підписки</div>
+                        <div class="text-[11px] text-slate-500">Вигода для вас • Завжди чесно та надійно • © 2026</div>
+                    </div>
+                </div>
+
+                <!-- Живі канали зв'язку (Telegram, Instagram, Facebook, TikTok, Gmail) -->
+                <div id="footer-social-links" class="flex flex-wrap items-center justify-center gap-2"></div>
+
+                <div class="flex flex-wrap items-center gap-4 font-semibold">
+                    <a href="#catalog-section" class="hover:text-sky-400 transition-colors">Каталог (32)</a>
+                    <button type="button" onclick="openClientPortal()" class="hover:text-emerald-400 transition-colors">Мої підписки</button>
+                    <button type="button" onclick="openContactsModal()" class="hover:text-sky-400 transition-colors">Усі контакти</button>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- КАБІНЕТ КЛІЄНТА («МОЇ ПІДПИСКИ»)                                      -->
+    <!-- ===================================================================== -->
+    <section id="client-view" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-8 space-y-6">
+        <div id="client-auth-card" class="glass-card rounded-3xl p-6 sm:p-8 border-emerald-500/30 max-w-2xl mx-auto space-y-5">
+            <div class="space-y-1.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                    <span>Кабінет клієнта • За бажанням</span>
+                </span>
+                <h2 class="text-2xl font-black text-white">Мої підписки та контроль терміну</h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Введіть ваш Telegram-нік або номер телефону, щоб бачити активні підписки, перевіряти залишок днів, додавати нові сервіси або напряму зв'язатися з менеджером.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Ваше ім'я</label>
+                    <input type="text" id="client-login-name" placeholder="Наприклад: Олена" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Telegram (@нік) або телефон *</label>
+                    <input type="text" id="client-login-contact" placeholder="@olena_ua або +380..." class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="button" onclick="loginOrRegisterClient()" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span>Відкрити мій кабінет</span>
+                </button>
+                <button type="button" onclick="switchView('store')" class="text-xs font-semibold text-slate-400 hover:text-white">
+                    Повернутися на вітрину →
+                </button>
+            </div>
+        </div>
+
+        <div id="client-dashboard-card" class="hidden space-y-6">
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Особий кабінет клієнта</div>
+                    <h2 id="client-profile-title" class="text-xl sm:text-2xl font-black text-white mt-0.5">Вітаємо!</h2>
+                    <p id="client-profile-subtitle" class="text-xs text-slate-400 mt-0.5"></p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="openDirectMessageToOwner()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-1.5">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Написати менеджеру</span>
+                    </button>
+                    <button type="button" onclick="logoutClient()" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-white/10 text-xs font-bold">
+                        Вийти
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-lg font-black text-white">Активні підписки</h3>
+                        <p class="text-xs text-slate-400">Контроль терміну дії та швидке доповнення</p>
+                    </div>
+                    <button type="button" onclick="addMoreSubscriptionFromClient()" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-extrabold flex items-center gap-1.5">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Додати підписку</span>
+                    </button>
+                </div>
+
+                <div id="client-subscriptions-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ЗАХИЩЕНИЙ КАБІНЕТ ВЛАСНИКА / CRM, РЕКЛАМА ТА ОБЛІК ПРИБУТКУ           -->
+    <!-- ===================================================================== -->
+    <section id="crm-view" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pt-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Приватна панель власника</span>
+                <h1 class="text-2xl font-black text-white">Облік клієнтів, тарифів, реклами та прибутку</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openManualOrderModal()" class="px-3.5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-extrabold text-xs flex items-center gap-1.5">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Додати замовлення</span>
+                </button>
+                <button type="button" onclick="openAdsManagerModal()" class="px-3.5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 font-extrabold text-xs flex items-center gap-1.5">
+                    <i data-lucide="megaphone" class="w-4 h-4"></i>
+                    <span>Реклама та дохід</span>
+                </button>
+                <button type="button" onclick="openTariffsEditorModal()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-extrabold text-xs flex items-center gap-1.5">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-sky-400"></i>
+                    <span>Ціни та маржа (32)</span>
+                </button>
+                <button type="button" onclick="exportCrmBackup()" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-white/10 font-bold text-xs flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-4 h-4 text-sky-400"></i>
+                    <span>Резервна копія</span>
+                </button>
+                <button type="button" onclick="triggerCrmImport()" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-white/10 font-bold text-xs flex items-center gap-1.5">
+                    <i data-lucide="upload" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Відновити копію</span>
+                </button>
+                <input type="file" id="crm-import-input" accept="application/json" onchange="importCrmBackup(event)" class="hidden">
+                <button type="button" onclick="openSettingsModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-1.5">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span>Реквізити та Бот</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- КАРТКИ ФІНАНСОВОГО ОБЛІКУ ТА МАРЖІ -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-4 space-y-1">
+                <div class="text-xs text-slate-400 font-semibold">Загальний оборот</div>
+                <div id="crm-total-revenue" class="text-2xl font-black text-white">0 грн</div>
+                <div class="text-[11px] text-slate-400">Усі оплачені замовлення</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 space-y-1">
+                <div class="text-xs text-slate-400 font-semibold">Витрати постачальникам</div>
+                <div id="crm-total-cost" class="text-2xl font-black text-amber-300">0 грн</div>
+                <div class="text-[11px] text-slate-400">Закупка слотів після оплати</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border-emerald-500/35 space-y-1">
+                <div class="text-xs text-emerald-300 font-bold">Ваш чистий прибуток</div>
+                <div id="crm-total-profit" class="text-2xl font-black text-emerald-400">+0 грн</div>
+                <div id="crm-ads-bonus-sub" class="text-[11px] text-amber-300 font-semibold">З них реклама: +0 грн</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border-sky-400/30 space-y-1">
+                <div class="text-xs text-sky-300 font-bold">Захист від мінуса</div>
+                <div id="crm-margin-health" class="text-2xl font-black text-sky-400">+45% маржа</div>
+                <div class="text-[11px] text-slate-400">Гарантія плюса навіть при 1 клієнті</div>
+            </div>
+        </div>
+
+        <div class="glass-card rounded-3xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-extrabold text-white text-base">Таблиця замовлень та продовжень</h2>
+                    <p class="text-[11px] text-slate-400">Рядки можна перетягувати мишкою або рухати кнопками ▲ / ▼</p>
+                </div>
+                <div class="flex items-center gap-3 text-[11px]">
+                    <span class="flex items-center gap-1 text-amber-400"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Закінчується (≤3 дн.)</span>
+                    <span class="flex items-center gap-1 text-rose-400"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Прострочено</span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto w-full">
+                <table class="w-full text-left border-collapse text-xs min-w-[820px]">
+                    <thead>
+                        <tr class="border-b border-white/10 text-slate-400 bg-navy-950/60">
+                            <th class="py-3 px-4 font-bold">Клієнт / Ціль підключення</th>
+                            <th class="py-3 px-4 font-bold">Підписки</th>
+                            <th class="py-3 px-4 font-bold">Термін дії</th>
+                            <th class="py-3 px-4 font-bold">Оплата / Прибуток</th>
+                            <th class="py-3 px-4 font-bold">Статус видачі</th>
+                            <th class="py-3 px-4 font-bold text-right">Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody id="crm-table-body" class="divide-y divide-white/10"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- МОБІЛЬНА НИЖНЯ ПАНЕЛЬ ШВИДКОГО ОФОРМЛЕННЯ                             -->
+    <!-- ===================================================================== -->
+    <div id="mobile-sticky-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-card border-t border-white/10 px-3 py-2.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div>
+                <div class="text-[10px] text-slate-400">Обрано: <strong id="mob-count" class="text-white">0</strong> • Економія <strong id="mob-savings" class="text-emerald-400">0 грн</strong></div>
+                <div id="mob-total" class="text-base font-black text-emerald-400 leading-tight">0 грн</div>
+            </div>
+            <button type="button" onclick="openCheckoutModal()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/25 shrink-0">
+                Оформити →
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНЕ ВІКНО УСІХ КАНАЛІВ ЗВ'ЯЗКУ ТА СОЦМЕРЕЖ                     -->
+    <!-- ===================================================================== -->
+    <div id="contacts-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-5 sm:p-6 border-sky-400/35 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <h3 class="text-lg font-black text-white">Охоплення та зв'язок з нами</h3>
+                    <p class="text-xs text-slate-400">Пишіть у зручний месенджер, соцмережу або на пошту</p>
+                </div>
+                <button type="button" onclick="closeModal('contacts-modal')" class="p-1.5 rounded-xl bg-navy-800 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="contacts-modal-list" class="space-y-2.5 text-xs"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНЕ ВІКНО ОФОРМЛЕННЯ ТА ОПЛАТИ                                   -->
+    <!-- ===================================================================== -->
+    <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-lg w-full p-5 sm:p-6 border-emerald-500/35 space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <h3 class="text-lg font-black text-white">Оформлення замовлення</h3>
+                    <p class="text-xs text-slate-400">Підключення займає до 5 хвилин після оплати</p>
+                </div>
+                <button type="button" onclick="closeModal('checkout-modal')" class="p-1.5 rounded-xl bg-navy-800 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="bg-navy-950/90 rounded-2xl p-3.5 border border-white/10 space-y-1.5 text-xs">
+                <div class="text-slate-400">Обрані підписки (<span id="modal-months">1</span> міс.):</div>
+                <div id="modal-services-summary" class="font-bold text-white"></div>
+                <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                    <span class="text-slate-300 font-bold">До сплати:</span>
+                    <span id="modal-total-amount" class="text-xl font-black text-emerald-400">0 грн</span>
+                </div>
+            </div>
+
+            <div id="modal-connection-hint" class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3 text-xs text-emerald-200 leading-relaxed"></div>
+
+            <div class="space-y-3">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">Ваше ім'я *</label>
+                        <input type="text" id="order-name" placeholder="Олександр" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">Ваш Telegram для зв'язку *</label>
+                        <input type="text" id="order-contact" placeholder="@username або телефон" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label id="order-target-label" class="block text-[11px] font-bold text-emerald-300 mb-1">Куди підключаємо (Google-пошта / Номер / Apple ID) *</label>
+                    <input type="text" id="order-target-account" placeholder="Наприклад: example@gmail.com або +380..." class="w-full bg-navy-950 border border-emerald-500/40 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 mb-1">Нік друга, який запросив (якщо є):</label>
+                    <input type="text" id="order-referrer" placeholder="@friend_nick" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-emerald-300 focus:outline-none focus:border-emerald-400">
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-[11px] font-bold text-slate-300">Спосіб оплати:</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectPayMethod('mono')" id="pay-tab-mono" class="pay-tab py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">Моно Банка</button>
+                    <button type="button" onclick="selectPayMethod('card')" id="pay-tab-card" class="pay-tab py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10">Картка UA</button>
+                    <button type="button" onclick="selectPayMethod('usdt')" id="pay-tab-usdt" class="pay-tab py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10">USDT TRC20</button>
+                </div>
+
+                <div class="bg-navy-950 border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-2">
+                    <div class="overflow-hidden">
+                        <div id="pay-details-title" class="text-[10px] text-slate-400">Посилання на Монобанк Банку:</div>
+                        <div id="pay-details-value" class="text-xs font-bold text-white truncate">https://send.monobank.ua/jar/your_jar</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <a id="pay-direct-link" href="#" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold hover:bg-emerald-500/30">Відкрити</a>
+                        <button type="button" onclick="copyPayDetails()" class="px-3 py-1.5 rounded-lg bg-navy-800 text-slate-200 text-[11px] font-bold hover:bg-navy-700">Копіювати</button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" onclick="submitOrder()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Я оплатив — Надіслати заявку</span>
+            </button>
+            <button type="button" onclick="quickOrderViaTelegram()" class="w-full py-2.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/30 font-bold text-xs flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Або швидко замовити напряму в Telegram у 1 клік</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНЕ ВІКНО РЕДАКТОРА ЦІН, СОБІВАРТОСТІ ТА ЗАХИСТУ МАРЖІ            -->
+    <!-- ===================================================================== -->
+    <div id="tariffs-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-3xl w-full p-5 sm:p-6 border-emerald-500/35 space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <h3 class="text-lg font-black text-white">Контроль цін, собівартості та чистої маржі</h3>
+                    <p class="text-xs text-slate-400">Система автоматично захищає ваш прибуток навіть при максимальній знижці</p>
+                </div>
+                <button type="button" onclick="closeModal('tariffs-modal')" class="p-1.5 rounded-xl bg-navy-800 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="max-h-[60vh] overflow-y-auto space-y-2 pr-1 text-xs" id="tariffs-editor-list"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+                <button type="button" onclick="resetCustomTariffs()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 text-xs font-bold">
+                    Скинути до стандартних
+                </button>
+                <button type="button" onclick="saveCustomTariffs()" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black">
+                    Зберегти нові тарифи
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНЕ ВІКНО ВХОДУ В КАБІНЕТ ВЛАСНИКА                               -->
+    <!-- ===================================================================== -->
+    <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center mx-auto">
+                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 class="text-lg font-black text-white">Доступ до кабінету власника</h3>
+                <p class="text-xs text-slate-400 mt-1">Введіть ваш приватний PIN-код для відкриття панелі</p>
+            </div>
+            <input type="password" id="pin-input" maxlength="12" placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()" class="w-full text-center tracking-[0.5em] text-xl font-black bg-navy-950 border border-white/15 rounded-xl py-3 text-white focus:outline-none focus:border-sky-400">
+            <div class="flex gap-2">
+                <button type="button" onclick="closeModal('pin-modal')" class="w-1/2 py-2.5 rounded-xl bg-navy-800 text-slate-300 text-xs font-bold">Скасувати</button>
+                <button type="button" onclick="verifyPin()" class="w-1/2 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black">Відкрити</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНЕ ВІКНО НАЛАШТУАНЬ РЕКВІЗИТІВ, СОЦМЕРЕЖ ТА TELEGRAM БОТА      -->
+    <!-- ===================================================================== -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-lg w-full p-5 sm:p-6 border-emerald-500/35 space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="text-lg font-black text-white">Налаштування реквізитів, соцмереж та бота</h3>
+                <button type="button" onclick="closeModal('settings-modal')" class="p-1.5 rounded-xl bg-navy-800 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Ваш нік у Telegram (без @)</label>
+                        <input type="text" id="set-tg-username" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Новий PIN-код кабінету</label>
+                        <input type="text" id="set-pin" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Instagram (нік або посилання)</label>
+                        <input type="text" id="set-instagram" placeholder="@profesional.ua або https://instagram.com/..." class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">TikTok (нік або посилання)</label>
+                        <input type="text" id="set-tiktok" placeholder="@profesional.ua або https://tiktok.com/@..." class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Facebook (сторінка або посилання)</label>
+                        <input type="text" id="set-facebook" placeholder="https://facebook.com/..." class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Google Пошта (Gmail)</label>
+                        <input type="text" id="set-gmail" placeholder="profesional.ua@gmail.com" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Посилання на Монобанк Банку</label>
+                    <input type="text" id="set-mono" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Номер картки (Приват / Моно)</label>
+                        <input type="text" id="set-card" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Гаманець USDT (TRC20)</label>
+                        <input type="text" id="set-usdt" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Telegram Bot Token (опційно)</label>
+                        <input type="text" id="set-bot-token" placeholder="123456:ABC-DEF..." class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Ваш Telegram Chat ID</label>
+                        <input type="text" id="set-chat-id" placeholder="987654321" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Webhook URL для повної автоматизації (Make / n8n / Zapier)</label>
+                    <input type="text" id="set-webhook" placeholder="https://hook.eu2.make.com/..." class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                </div>
+            </div>
+
+            <button type="button" onclick="saveSettingsModal()" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">
+                Зберегти налаштування
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНЕ ВІКНО ДОДАВАННЯ ЗАМОВЛЕННЯ ВРУЧНУ (КЛІЄНТ З TELEGRAM)        -->
+    <!-- ===================================================================== -->
+    <div id="manual-order-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-md w-full p-5 sm:p-6 border-emerald-500/35 space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="text-lg font-black text-white">Додати клієнта вручну</h3>
+                <button type="button" onclick="closeModal('manual-order-modal')" class="p-1.5 rounded-xl bg-navy-800 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Ім'я клієнта *</label>
+                        <input type="text" id="man-name" placeholder="Максим" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Telegram / Телефон *</label>
+                        <input type="text" id="man-contact" placeholder="@maks_ua" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Акаунт / Номер підключення *</label>
+                    <input type="text" id="man-target" placeholder="maks@gmail.com" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Назва підписки *</label>
+                    <input type="text" id="man-service" placeholder="Netflix Premium 4K" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Місяців</label>
+                        <input type="number" id="man-months" value="1" min="1" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Оплата (грн)</label>
+                        <input type="number" id="man-rev" value="269" min="0" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-emerald-300 font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Закупка (грн)</label>
+                        <input type="number" id="man-cost" value="199" min="0" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-amber-300 font-bold">
+                    </div>
+                </div>
+            </div>
+            <button type="button" onclick="saveManualOrder()" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">
+                Зберегти у таблицю
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНЕ ВІКНО КЕРУВАННЯ РЕКЛАМОЮ ТА ДОХОДОМ З БАНЕРІВ                -->
+    <!-- ===================================================================== -->
+    <div id="ads-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-2xl w-full p-5 sm:p-6 border-amber-400/35 space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <h3 class="text-lg font-black text-white">Рекламні банери та дохід з реклами</h3>
+                    <p class="text-xs text-slate-400">Додавайте власні партнерські блоки на головну сторінку</p>
+                </div>
+                <button type="button" onclick="closeModal('ads-modal')" class="p-1.5 rounded-xl bg-navy-800 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="bg-navy-950/90 border border-white/10 rounded-2xl p-4 space-y-3 text-xs">
+                <div class="grid sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Заголовок банера *</label>
+                        <input type="text" id="ad-title" placeholder="Наприклад: Монобанк +50 грн бонусу" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Посилання переходу *</label>
+                        <input type="text" id="ad-url" placeholder="https://..." class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Короткий опис *</label>
+                    <input type="text" id="ad-desc" placeholder="Отримуйте миттєвий кешбек та бонус за реєстрацію..." class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-white">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Місце на сайті</label>
+                        <select id="ad-slot" class="w-full bg-navy-900 border border-white/15 rounded-xl px-2.5 py-2 text-white">
+                            <option value="top">Верхній блок</option>
+                            <option value="bottom">Нижній блок</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Текст кнопки</label>
+                        <input type="text" id="ad-btn-text" value="Отримати бонус →" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-300 mb-1">Ваш дохід (грн)</label>
+                        <input type="number" id="ad-income" value="0" min="0" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-amber-300 font-bold">
+                    </div>
+                </div>
+                <button type="button" onclick="addNewAd()" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs">
+                    + Опублікувати рекламний блок
+                </button>
+            </div>
+            <div id="ads-admin-list" class="max-h-56 overflow-y-auto space-y-2 text-xs"></div>
+        </div>
+    </div>
+
+    <!-- СПЛИВАЮЧЕ ПОВІДОМЛЕННЯ (TOAST) -->
+    <div id="toast-box" class="hidden fixed bottom-20 lg:bottom-6 right-4 z-50 max-w-sm bg-navy-900 border border-emerald-500/50 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs font-bold flex items-center gap-2.5">
+        <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-text">Повідомлення</span>
+    </div>
+
+    <script>
+        const BRAND_LOGOS = {
+            chatgpt: `<svg viewBox="0 0 24 24" class="w-7 h-7 text-white" fill="currentColor"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.53-3.01l.14.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/></svg>`,
+            grok: `<svg viewBox="0 0 24 24" class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="8.5"/><path d="M5.5 18.5L18.5 5.5" stroke-linecap="round"/></svg>`,
+            gemini: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><defs><linearGradient id="gemG" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#60a5fa"/><stop offset="50%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#f472b6"/></linearGradient></defs><path fill="url(#gemG)" d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z"/></svg>`,
+            claude: `<svg viewBox="0 0 24 24" class="w-7 h-7 text-amber-100" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>`,
+            netflix: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><path d="M5.5 21V3h3.2l6.6 18V3h3.2v18h-3.2L8.7 3v18H5.5z" fill="#E50914"/></svg>`,
+            megogo: `<svg viewBox="0 0 36 24" class="w-9 h-7" fill="none"><text x="18" y="16" text-anchor="middle" fill="#00E5C3" font-family="Inter,sans-serif" font-weight="900" font-size="10.5" letter-spacing="0.4">MEGOGO</text></svg>`,
+            sweettv: `<svg viewBox="0 0 36 24" class="w-9 h-7" fill="none"><rect x="2" y="3" width="32" height="18" rx="4" fill="#FACC15"/><path d="M11 8l5 4-5 4V8z" fill="#0F172A"/><text x="24" y="15" text-anchor="middle" fill="#0F172A" font-family="Inter,sans-serif" font-weight="900" font-size="8.5">TV</text></svg>`,
+            kyivstar: `<svg viewBox="0 0 24 24" class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v7M4.5 8.5l6.5 3M19.5 8.5l-6.5 3M7 19l4-5.5M17 19l-4-5.5"/></svg>`,
+            lifetv: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><circle cx="9.5" cy="9.5" r="4.2" fill="#FACC15"/><circle cx="15" cy="14.5" r="3.6" fill="#38BDF8"/></svg>`,
+            vodafone: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><circle cx="12" cy="12" r="9.5" fill="#E60000"/><path d="M13.5 7.5c-2.5 0-4.2 1.8-4.2 4.3 0 2.3 1.6 3.9 3.6 3.9 1.7 0 3-1.2 3-2.8 0-1.5-1.1-2.5-2.5-2.5-.6 0-1.1.2-1.5.5.2-1.4 1.2-2.4 2.6-2.7l-1-.7z" fill="#FFF"/></svg>`,
+            appletv: `<svg viewBox="0 0 24 24" class="w-7 h-7 text-white" fill="currentColor"><path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.6 2 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.2-3.1zM14.4 6.3c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>`,
+            spotify: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><circle cx="12" cy="12" r="9.5" fill="#1ED760"/><path d="M7.5 9.8c3.2-.9 6.8-.6 9.5.9M8.2 12.8c2.6-.7 5.5-.5 7.8.8M8.8 15.6c2-.5 4.2-.3 6 .6" stroke="#0B132B" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+            youtube: `<svg viewBox="0 0 24 24" class="w-8 h-8" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 8.8l6 3.2-6 3.2V8.8z" fill="#FFFFFF"/></svg>`,
+            ytmusic: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><circle cx="12" cy="12" r="9.5" fill="#FF0000"/><circle cx="12" cy="12" r="5.6" stroke="#FFFFFF" stroke-width="1.4"/><path d="M10.4 9.2l4.8 2.8-4.8 2.8V9.2z" fill="#FFFFFF"/></svg>`,
+            applemusic: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="#FA243C"/><path d="M15.5 7.2l-5.5 1.3v6.8a1.8 1.8 0 1 1-1.2-1.7V7.4l7.9-1.9v8.3a1.8 1.8 0 1 1-1.2-1.7V7.2z" fill="#FFFFFF"/></svg>`,
+            canva: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><circle cx="12" cy="12" r="9.5" fill="#00C4CC"/><text x="12" y="15.8" text-anchor="middle" fill="#FFFFFF" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="11.5">C</text></svg>`,
+            capcut: `<svg viewBox="0 0 24 24" class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l16 10M20 7L4 17"/><path d="M4 7v3.5M4 17v-3.5M20 7v3.5M20 17v-3.5"/></svg>`,
+            surfshark: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><path d="M12 3L4.5 6.5v5.5c0 4.8 3.2 9.1 7.5 10 4.3-.9 7.5-5.2 7.5-10V6.5L12 3z" fill="#178A94"/><path d="M13.5 7.5c-2.5 1.5-3.8 4-3.8 6.5h4.8c0-2-.3-4.3-1-6.5z" fill="#FFFFFF"/></svg>`,
+            googleone: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><path d="M10.5 7.5L13.5 5v14h-3V7.5z" fill="#4285F4"/><path d="M7.5 10l3-2.5v3.5l-3 2.5V10z" fill="#EA4335"/><path d="M10.5 15.5h3V19h-3v-3.5z" fill="#34A853"/><path d="M7.5 10v3.5l3-2.5V7.5L7.5 10z" fill="#FBBC05"/></svg>`,
+            appleone: `<svg viewBox="0 0 24 24" class="w-7 h-7 text-white" fill="currentColor"><path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.6 2 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.2-3.1zM14.4 6.3c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>`,
+            ms365: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><rect x="4" y="4" width="7" height="7" fill="#F25022"/><rect x="13" y="4" width="7" height="7" fill="#7FBA00"/><rect x="4" y="13" width="7" height="7" fill="#00A4EF"/><rect x="13" y="13" width="7" height="7" fill="#FFB900"/></svg>`,
+            dropbox: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="#0061FF"><path d="M7.5 4.5L3 7.5l4.5 3 4.5-3-4.5-3zm9 0l-4.5 3 4.5 3 4.5-3-4.5-3zM3 13.5l4.5 3 4.5-3-4.5-3-4.5 3zm13.5-3l-4.5 3 4.5 3 4.5-3-4.5-3zM7.5 17.8l4.5 3 4.5-3-4.5-3-4.5 3z"/></svg>`,
+            passwordmgr: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><circle cx="12" cy="12" r="9" fill="#0094F5"/><circle cx="12" cy="12" r="4.5" stroke="#FFFFFF" stroke-width="2"/><rect x="11" y="9.5" width="2" height="5" rx="1" fill="#FFFFFF"/></svg>`,
+            duolingo: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><rect x="3" y="4" width="18" height="16" rx="5" fill="#58CC02"/><circle cx="9" cy="11.5" r="2.3" fill="#FFF"/><circle cx="15" cy="11.5" r="2.3" fill="#FFF"/><circle cx="9.3" cy="11.5" r="1.1" fill="#1E293B"/><circle cx="15.3" cy="11.5" r="1.1" fill="#1E293B"/><path d="M10.5 14.5l1.5 1.8 1.5-1.8h-3z" fill="#FACC15"/></svg>`,
+            nintendo: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><rect x="4" y="4" width="6.5" height="16" rx="3" stroke="#FFFFFF" stroke-width="2"/><circle cx="7.2" cy="8.5" r="1.2" fill="#FFFFFF"/><rect x="13.5" y="4" width="6.5" height="16" rx="3" fill="#FFFFFF"/><circle cx="16.8" cy="13.5" r="1.2" fill="#E60012"/></svg>`,
+            steam: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><circle cx="12" cy="12" r="9.5" fill="#171A21" stroke="#66C0F4" stroke-width="1.4"/><circle cx="14.5" cy="9.5" r="2.7" stroke="#FFFFFF" stroke-width="1.6"/><circle cx="9" cy="15" r="2.1" stroke="#FFFFFF" stroke-width="1.6"/><path d="M10.8 13.7l2.2-2.4" stroke="#FFFFFF" stroke-width="2"/></svg>`,
+            perplexity: `<svg viewBox="0 0 24 24" class="w-7 h-7 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7 4 7-4M5 16l7-4 7 4"/></svg>`,
+            midjourney: `<svg viewBox="0 0 24 24" class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 16c3.5-5 6.5-5 9 0 2.5-5 5.5-5 9 0"/><path d="M4 19.5h16"/></svg>`,
+            cursor: `<svg viewBox="0 0 24 24" class="w-7 h-7 text-sky-300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"/><polyline points="12 21 12 12 20 7.5"/></svg>`,
+            nordvpn: `<svg viewBox="0 0 24 24" class="w-7 h-7 text-white" fill="currentColor"><path d="M12 2.5A9.5 9.5 0 0 0 2.5 12c0 3.7 2.1 6.9 5.2 8.5l2.2-4.2-1.8-3.4 2.4-2.8 1.5 2.6 1.5-2.6 2.4 2.8-1.8 3.4 2.2 4.2A9.5 9.5 0 0 0 12 2.5z"/></svg>`,
+            psplus: `<svg viewBox="0 0 34 24" class="w-9 h-7" fill="none"><text x="17" y="16" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-weight="900" font-style="italic" font-size="13">PS+</text></svg>`,
+            tiktokpro: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none"><path d="M14.5 4v9.5a3.5 3.5 0 1 1-3.5-3.5" stroke="#25F4EE" stroke-width="2.2" stroke-linecap="round"/><path d="M13.5 4.8v9.5a3.5 3.5 0 1 1-3.5-3.5" stroke="#FE2C55" stroke-width="2.2" stroke-linecap="round"/><path d="M14.5 4c.8 1.8 2.2 2.9 4 3.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>`
+        };
+
+        const DEFAULT_SERVICES = [
+            { id: 'youtube', name: 'YouTube Premium + Music', cat: 'music', official: 199, price: 149, cost: 109, badge: 'ХІТ ПРОДАЖУ', bgStyle: 'bg-slate-900 border border-red-500/40', connectType: 'google', connectLabel: 'Google-акаунт (Gmail)', desc: 'Відео без реклами, фонове відтворення, завантаження офлайн та YouTube Music у комплекті.' },
+            { id: 'chatgpt', name: 'ChatGPT Plus (GPT-4o / o3)', cat: 'ai', official: 980, price: 379, cost: 289, badge: 'ТОП ШІ', bgStyle: 'bg-[#10A37F]', connectType: 'account', connectLabel: 'E-mail / Спільний доступ', desc: 'Повний доступ до розумних моделей OpenAI, генерації зображень, голосу та аналізу файлів.' },
+            { id: 'sweettv', name: 'Sweet.TV (Тариф L)', cat: 'video', official: 299, price: 129, cost: 69, badge: 'В НАЯВНОСТІ', bgStyle: 'bg-slate-900 border border-amber-400/50', connectType: 'phone', connectLabel: 'Номер телефону / код ТБ', desc: 'Понад 260 рейтингових телеканалів, кінозал преміум-класу та спорт у Full HD.' },
+            { id: 'spotify', name: 'Spotify Premium (Індивідуальний)', cat: 'music', official: 226, price: 169, cost: 129, badge: 'В НАЯВНОСТІ', bgStyle: 'bg-[#121212] border border-emerald-500/40', connectType: 'account', connectLabel: 'Ваш акаунт Spotify', desc: 'Музика та подкасти без реклами, прослуховування офлайн та висока якість звуку.' },
+            { id: 'netflix', name: 'Netflix Premium 4K Ultra HD', cat: 'video', official: 510, price: 269, cost: 199, badge: '4K + PIN', bgStyle: 'bg-black border border-red-600/40', connectType: 'profile', connectLabel: 'Окремий профіль 4K + PIN', desc: 'Особистий профіль із власним PIN-кодом, українська озвучка та максимальна якість 4K HDR.' },
+            { id: 'megogo', name: 'MEGOGO Максимальна (MEGOPACK)', cat: 'video', official: 449, price: 219, cost: 155, badge: 'СПОРТ + КІНО', bgStyle: 'bg-[#111827] border border-teal-400/40', connectType: 'phone', connectLabel: 'Номер телефону / код ТБ', desc: 'Ліга Чемпіонів, бокс, топові канали, преміальні фільми, серіали та аудіокниги.' },
+
+            { id: 'grok', name: 'Super Grok / X Premium', cat: 'ai', official: 1340, price: 399, cost: 295, badge: 'В НАЯВНОСТІ', bgStyle: 'bg-zinc-900 border border-slate-700', connectType: 'account', connectLabel: 'E-mail / Спільний доступ', desc: 'Швидкий ШІ від xAI з живим пошуком у реальному часі та розширеними лімітами.' },
+            { id: 'gemini', name: 'Google AI Pro + 2ТБ Сховище', cat: 'ai', official: 920, price: 329, cost: 245, badge: 'GOOGLE + 2ТБ', bgStyle: 'bg-slate-900 border border-indigo-500/40', connectType: 'google', connectLabel: 'Google-акаунт (Gmail)', desc: 'Потужний Gemini Advanced у Docs/Gmail плюс 2 ТБ хмарного сховища на ваш Google-акаунт.' },
+            { id: 'claude', name: 'Claude AI Pro', cat: 'ai', official: 980, price: 379, cost: 285, badge: 'ДЛЯ КОДУ', bgStyle: 'bg-[#D97757]', connectType: 'account', connectLabel: 'E-mail / Спільний доступ', desc: 'Найкращий помічник для програмування, написання сильних текстів та роботи з документами.' },
+            { id: 'perplexity', name: 'Perplexity Pro (AI-пошук)', cat: 'ai', official: 895, price: 249, cost: 165, badge: 'В НАЯВНОСТІ', bgStyle: 'bg-[#0F292E] border border-cyan-400/40', connectType: 'account', connectLabel: 'Ваша пошта / промо-активація', desc: 'Миттєвий пошук відповідей з перевіреними джерелами, GPT-4o, Claude та Sonar в одному вікні.' },
+            { id: 'midjourney', name: 'Midjourney (Генерація артів)', cat: 'ai', official: 1340, price: 429, cost: 320, badge: 'ДИЗАЙН ШІ', bgStyle: 'bg-[#111827] border border-slate-600', connectType: 'account', connectLabel: 'Акаунт / Спільний слот', desc: 'Створення фотореалістичних ілюстрацій, логотипів та концептів за текстовим описом.' },
+            { id: 'cursor', name: 'Cursor Pro (AI-редактор коду)', cat: 'ai', official: 895, price: 389, cost: 290, badge: 'ДЛЯ ПРОГРАМІСТІВ', bgStyle: 'bg-[#0A192F] border border-sky-400/40', connectType: 'account', connectLabel: 'Ваша пошта Cursor', desc: 'Професійна IDE з автодоповненням коду та швидкими запитами до топових нейромереж.' },
+
+            { id: 'kyivstar', name: 'Київстар ТБ (Преміум HD)', cat: 'video', official: 250, price: 129, cost: 79, badge: 'ТБ УКРАЇНА', bgStyle: 'bg-[#0B1E3B] border border-sky-400/40', connectType: 'phone', connectLabel: 'Номер телефону', desc: 'Понад 300 телеканалів, величезна відеотека фільмів і мультфільмів на будь-якому операторі.' },
+            { id: 'lifetv', name: 'Лайф ТБ (lifecell TV)', cat: 'video', official: 199, price: 115, cost: 69, badge: 'В НАЯВНОСТІ', bgStyle: 'bg-[#1D2432] border border-yellow-400/40', connectType: 'phone', connectLabel: 'Номер телефону', desc: 'Популярні українські та світові канали, кіно й шоу на смартфоні, планшеті та Smart TV.' },
+            { id: 'vodafone', name: 'Vodafone TV (Максимальний)', cat: 'video', official: 220, price: 119, cost: 72, badge: 'ТБ + ФІЛЬМИ', bgStyle: 'bg-slate-900 border border-red-500/40', connectType: 'phone', connectLabel: 'Номер телефону', desc: 'Максимальний пакет каналів, кінопремʼєр та запис ефіру без привʼязки до оператора.' },
+            { id: 'appletv', name: 'Apple TV+ (4K HDR)', cat: 'video', official: 320, price: 129, cost: 79, badge: 'СЕРІАЛИ', bgStyle: 'bg-zinc-900 border border-slate-600', connectType: 'apple', connectLabel: 'Apple ID (пошта)', desc: 'Ексклюзивні серіали та фільми Apple Originals у найвищій якості 4K Dolby Vision.' },
+
+            { id: 'ytmusic', name: 'YouTube Music Premium', cat: 'music', official: 149, price: 115, cost: 75, badge: 'YT MUSIC', bgStyle: 'bg-zinc-900 border border-red-500/40', connectType: 'google', connectLabel: 'Google-акаунт (Gmail)', desc: 'Мільйони треків, реміксів і кліпів без реклами з фоновим режимом на ваш Gmail.' },
+            { id: 'applemusic', name: 'Apple Music (Lossless Audio)', cat: 'music', official: 230, price: 139, cost: 95, badge: 'HI-FI ЗВУК', bgStyle: 'bg-slate-900 border border-rose-500/40', connectType: 'apple', connectLabel: 'Apple ID (пошта)', desc: 'Студійна якість звуку Lossless та просторове аудіо Dolby Atmos без реклами.' },
+
+            { id: 'canva', name: 'Canva Pro (Усі шаблони та ШІ)', cat: 'work', official: 520, price: 169, cost: 109, badge: 'ДИЗАЙН', bgStyle: 'bg-slate-900 border border-cyan-400/40', connectType: 'account', connectLabel: 'Ваша пошта Canva', desc: 'Мільйони преміум-шаблонів, видалення фону в 1 клік, фірмові шрифти та Magic Studio.' },
+            { id: 'capcut', name: 'CapCut Pro (Відеомонтаж)', cat: 'work', official: 450, price: 189, cost: 129, badge: 'ДЛЯ REELS/TIKTOK', bgStyle: 'bg-black border border-slate-600', connectType: 'account', connectLabel: 'E-mail / акаунт CapCut', desc: 'Усі Pro-ефекти, автосубтитри, ШІ-покращення відео та експорт без водяних знаків.' },
+            { id: 'surfshark', name: 'Surfshark VPN (Безліміт пристроїв)', cat: 'work', official: 490, price: 139, cost: 89, badge: 'БЕЗПЕКА', bgStyle: 'bg-slate-900 border border-teal-400/40', connectType: 'account', connectLabel: 'Активація за кодом / поштою', desc: 'Швидке та захищене зʼєднання у 100+ країнах без обмеження кількості ваших пристроїв.' },
+            { id: 'nordvpn', name: 'NordVPN (Швидкі сервери)', cat: 'work', official: 540, price: 149, cost: 95, badge: 'VPN ТОП', bgStyle: 'bg-[#1D3557] border border-sky-400/40', connectType: 'account', connectLabel: 'E-mail / дані доступу', desc: 'Надійний захист трафіку, блокування трекерів та висока швидкість для роботи й стрімінгу.' },
+            { id: 'googleone', name: 'Google One 2 ТБ (Диск + Фото)', cat: 'work', official: 399, price: 159, cost: 109, badge: 'ХМАРА 2 ТБ', bgStyle: 'bg-white', connectType: 'google', connectLabel: 'Google-акаунт (Gmail)', desc: '2000 ГБ місця для Google Фото, Диску та пошти на вашому основному акаунті.' },
+            { id: 'appleone', name: 'Apple One (iCloud+ 200ГБ + Music + TV+)', cat: 'work', official: 620, price: 219, cost: 155, badge: '4 В 1 APPLE', bgStyle: 'bg-zinc-900 border border-slate-600', connectType: 'apple', connectLabel: 'Apple ID (пошта)', desc: 'Єдина підписка Apple: хмара iCloud+, музика, серіали Apple TV+ та ігри Arcade.' },
+            { id: 'ms365', name: 'Microsoft 365 (Word, Excel + 1ТБ)', cat: 'work', official: 360, price: 189, cost: 139, badge: 'ОФІС + 1ТБ', bgStyle: 'bg-slate-900 border border-orange-500/40', connectType: 'account', connectLabel: 'Пошта Microsoft', desc: 'Ліцензійні Word, Excel, PowerPoint із Copilot та 1 ТБ хмари OneDrive на ваш акаунт.' },
+            { id: 'dropbox', name: 'Dropbox Plus (2 ТБ)', cat: 'work', official: 480, price: 169, cost: 115, badge: 'ХМАРА', bgStyle: 'bg-white', connectType: 'account', connectLabel: 'Пошта Dropbox', desc: 'Швидка синхронізація робочих файлів та 2 ТБ захищеного простору для команд і фрілансерів.' },
+            { id: 'passwordmgr', name: '1Password / Bitwarden Family', cat: 'work', official: 240, price: 115, cost: 69, badge: 'ПАРОЛІ', bgStyle: 'bg-slate-900 border border-sky-400/40', connectType: 'account', connectLabel: 'Ваша пошта', desc: 'Безпечне зберігання всіх паролів, карток та 2FA-кодів із миттєвим автозаповненням.' },
+            { id: 'duolingo', name: 'Super Duolingo (Вивчення мов)', cat: 'work', official: 589, price: 149, cost: 99, badge: 'МОВИ', bgStyle: 'bg-slate-900 border border-lime-400/40', connectType: 'account', connectLabel: 'Ваш нік / пошта Duolingo', desc: 'Нескінченні життя, жодної реклами та персональна робота над помилками щодня.' },
+            { id: 'nintendo', name: 'Nintendo Switch Online + Expansion', cat: 'work', official: 260, price: 119, cost: 75, badge: 'ІГРИ', bgStyle: 'bg-[#E60012]', connectType: 'account', connectLabel: 'Пошта Nintendo Account', desc: 'Онлайн-гра, хмарні збереження та бібліотека класичних ігор Nintendo на ваш акаунт.' },
+            { id: 'psplus', name: 'PlayStation Plus Deluxe (Каталог ігор)', cat: 'work', official: 680, price: 299, cost: 219, badge: 'PS4 / PS5', bgStyle: 'bg-[#00439C] border border-sky-400/40', connectType: 'account', connectLabel: 'PSN акаунт / П2-П3 слот', desc: 'Сотні хітових ігор для PS4 та PS5, онлайн-мультиплеєр і ексклюзивні знижки.' },
+            { id: 'steam', name: 'Steam Family Library (Доступ до ігор)', cat: 'work', official: 650, price: 199, cost: 135, badge: 'БІБЛІОТЕКА ІГОР', bgStyle: 'bg-[#171A21]', connectType: 'account', connectLabel: 'Ваш Steam логін / посилання', desc: 'Доступ до великої колекції популярних ПК-ігор через офіційну сімейну бібліотеку Steam.' },
+            { id: 'tiktokpro', name: 'TikTok / Reels Просування (Пакет)', cat: 'work', official: 500, price: 229, cost: 139, badge: 'ДЛЯ БЛОГЕРІВ', bgStyle: 'bg-zinc-950 border border-pink-500/40', connectType: 'account', connectLabel: 'Посилання на відео / профіль', desc: 'Швидке підсилення охоплень, переглядів та активності для просування ваших роликів.' }
+        ];
+
+        function loadServicesWithCustomTariffs() {
+            const saved = JSON.parse(localStorage.getItem('prof_custom_tariffs_v1') || '{}');
+            return DEFAULT_SERVICES.map(s => saved[s.id] ? { ...s, price: Number(saved[s.id].price), cost: Number(saved[s.id].cost) } : { ...s });
+        }
+
+        let SERVICES = loadServicesWithCustomTariffs();
+
+        const DEFAULT_SETTINGS = {
+            tgUsername: 'profesional_support',
+            instagram: '',
+            tiktok: '',
+            facebook: '',
+            gmail: '',
+            pin: '7777',
+            monoJar: 'https://send.monobank.ua/jar/your_jar',
+            cardNumber: '4441 1144 0000 0000',
+            usdtAddress: 'TYourTronWalletAddressHere12345',
+            botToken: '',
+            chatId: '',
+            webhookUrl: ''
+        };
+
+        const DEFAULT_ORDERS = [
+            {
+                id: 'ORD-101',
+                name: 'Олександр К.',
+                contact: '@alex_kyiv',
+                targetAccount: 'alex.koval@gmail.com',
+                services: ['ChatGPT Plus (GPT-4o / o3)', 'YouTube Premium + Music'],
+                months: 1,
+                revenue: 475,
+                cost: 398,
+                profit: 77,
+                endDate: new Date(Date.now() + 2 * 86400000).toISOString().split('T')[0],
+                delivered: true,
+                referrer: ''
+            },
+            {
+                id: 'ORD-102',
+                name: 'Ірина М.',
+                contact: '@iryna_lviv',
+                targetAccount: '+380671234567',
+                services: ['Sweet.TV (Тариф L)', 'Canva Pro (Усі шаблони та ШІ)'],
+                months: 3,
+                revenue: 760,
+                cost: 534,
+                profit: 226,
+                endDate: new Date(Date.now() + 24 * 86400000).toISOString().split('T')[0],
+                delivered: true,
+                referrer: '@alex_kyiv'
+            }
+        ];
+
+        const DEFAULT_ADS = [
+            {
+                id: 'AD-1',
+                slot: 'top',
+                title: 'Наш Telegram-канал з роздачею промокодів та знижок',
+                desc: 'Підписуйтесь, щоб першими отримувати безкоштовні тестові доступи та закриті акції на YouTube, Netflix і ChatGPT.',
+                url: 'https://t.me/profesional_support',
+                btnText: 'Перейти в канал →',
+                income: 0,
+                active: true
+            }
+        ];
+
+        let settings = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem('prof_settings_v4')) || {}) };
+        let orders = JSON.parse(localStorage.getItem('prof_orders_v4')) || DEFAULT_ORDERS;
+        let adsList = JSON.parse(localStorage.getItem('prof_ads_v1')) || DEFAULT_ADS;
+        let activeClient = JSON.parse(localStorage.getItem('prof_active_client_v1')) || null;
+
+        let selectedIds = ['youtube', 'spotify'];
+        let selectedMonths = 1;
+        let currentCategory = 'all';
+        let currentPayMethod = 'mono';
+        let draggedOrderIndex = null;
+
+        function saveState() {
+            localStorage.setItem('prof_settings_v4', JSON.stringify(settings));
+            localStorage.setItem('prof_orders_v4', JSON.stringify(orders));
+            localStorage.setItem('prof_ads_v1', JSON.stringify(adsList));
+            if (activeClient) {
+                localStorage.setItem('prof_active_client_v1', JSON.stringify(activeClient));
+            } else {
+                localStorage.removeItem('prof_active_client_v1');
+            }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-text');
+            if (!box || !text) return;
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        /* ===================================================================== */
+        /* СОЦМЕРЕЖІ ТА ПОШТА ВЛАСНИКА (TELEGRAM, INSTAGRAM, TIKTOK, FB, GMAIL)  */
+        /* ===================================================================== */
+        function buildSocialUrl(platform, val) {
+            const raw = (val || '').trim();
+            if (!raw) return '';
+            if (/^https?:\/\//i.test(raw)) return raw;
+            const clean = raw.replace(/^@/, '');
+            if (platform === 'instagram') return `https://instagram.com/${clean}`;
+            if (platform === 'tiktok') return `https://tiktok.com/@${clean}`;
+            if (platform === 'facebook') return `https://facebook.com/${clean}`;
+            if (platform === 'gmail') return `mailto:${clean}?subject=${encodeURIComponent('Запит щодо підписки — ПРОФЕСІОНАЛ')}`;
+            return `https://t.me/${clean}`;
+        }
+
+        function renderSocialChannels() {
+            const footerBox = document.getElementById('footer-social-links');
+            const modalBox = document.getElementById('contacts-modal-list');
+            const tgClean = (settings.tgUsername || 'profesional_support').replace(/^@/, '');
+
+            const channels = [
+                { key: 'tg', label: 'Telegram', badge: `@${tgClean}`, href: `https://t.me/${tgClean}`, accent: 'text-sky-300 border-sky-400/30 bg-sky-500/10' },
+                settings.instagram ? { key: 'ig', label: 'Instagram', badge: settings.instagram, href: buildSocialUrl('instagram', settings.instagram), accent: 'text-pink-300 border-pink-400/30 bg-pink-500/10' } : null,
+                settings.tiktok ? { key: 'tt', label: 'TikTok', badge: settings.tiktok, href: buildSocialUrl('tiktok', settings.tiktok), accent: 'text-cyan-300 border-cyan-400/30 bg-cyan-500/10' } : null,
+                settings.facebook ? { key: 'fb', label: 'Facebook', badge: settings.facebook, href: buildSocialUrl('facebook', settings.facebook), accent: 'text-blue-300 border-blue-400/30 bg-blue-500/10' } : null,
+                settings.gmail ? { key: 'gm', label: 'Gmail', badge: settings.gmail, href: buildSocialUrl('gmail', settings.gmail), accent: 'text-emerald-300 border-emerald-400/30 bg-emerald-500/10' } : null
+            ].filter(Boolean);
+
+            if (footerBox) {
+                footerBox.innerHTML = channels.map(ch => `
+                    <a href="${ch.href}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl border ${ch.accent} font-bold text-[11px] hover:brightness-125 transition-all">
+                        ${ch.label}
+                    </a>
+                `).join('');
+            }
+
+            if (modalBox) {
+                modalBox.innerHTML = channels.map(ch => `
+                    <a href="${ch.href}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 bg-navy-950/90 hover:bg-navy-900 border border-white/10 rounded-2xl p-3.5 transition-all">
+                        <div>
+                            <div class="font-extrabold text-white">${ch.label}</div>
+                            <div class="text-[11px] text-slate-400 truncate max-w-[230px]">${ch.badge}</div>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-xl border ${ch.accent} font-bold text-[11px] shrink-0">Написати →</span>
+                    </a>
+                `).join('');
+            }
+        }
+
+        function openContactsModal() {
+            renderSocialChannels();
+            document.getElementById('contacts-modal')?.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /* ===================================================================== */
+        /* АНІМАЦІЙНИЙ ФОН І ШВИДКІ ІКОНКИ В HERO                                */
+        /* ===================================================================== */
+        function renderHeroLiveCheck() {
+            const box = document.getElementById('hero-dynamic-check');
+            const badge = document.getElementById('hero-check-badge');
+            if (!box) return;
+
+            const sampleIds = ['youtube', 'chatgpt', 'sweettv'];
+            const items = sampleIds.map(id => SERVICES.find(s => s.id === id)).filter(Boolean);
+            if (items.length === 0) return;
+
+            const officialTotal = items.reduce((sum, s) => sum + s.official, 0);
+            const rawPriceSum = items.reduce((sum, s) => sum + s.price, 0);
+            const comboTotal = Math.round(rawPriceSum * 0.9);
+            const monthSavings = Math.max(0, officialTotal - comboTotal);
+            const yearSavings = monthSavings * 12;
+
+            if (badge) badge.textContent = `−${monthSavings} ₴/міс`;
+
+            box.innerHTML = `
+                ${items.map(s => `
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-white truncate pr-2">${s.name}</span>
+                        <div class="text-right shrink-0">
+                            <span class="text-slate-500 line-through mr-1.5">${s.official} ₴</span>
+                            <span class="font-black text-emerald-400">${s.price} ₴</span>
+                        </div>
+                    </div>
+                `).join('')}
+                <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[10px] text-slate-400">Замість ${officialTotal.toLocaleString('uk-UA')} ₴/міс напряму</div>
+                        <div class="text-sm font-black text-white">Разом: <span class="text-emerald-400">${comboTotal} ₴/міс</span> <span class="text-[10px] text-sky-300">(−10% комбо)</span></div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[10px] text-emerald-300 font-bold">Економія за рік</div>
+                        <div class="text-sm font-black text-emerald-400">${yearSavings.toLocaleString('uk-UA')} ₴</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHeroVisuals() {
+            renderHeroLiveCheck();
+            const backdrop = document.getElementById('hero-animated-backdrop');
+            if (backdrop) {
+                const bgItems = [
+                    { id: 'youtube', pos: 'top-8 left-[6%] float-tile-slow' },
+                    { id: 'netflix', pos: 'top-14 right-[8%] float-tile-fast' },
+                    { id: 'spotify', pos: 'bottom-12 left-[12%] float-tile-fast' },
+                    { id: 'chatgpt', pos: 'bottom-10 right-[14%] float-tile-slow' },
+                    { id: 'sweettv', pos: 'top-1/2 left-[3%] float-tile-slow' },
+                    { id: 'gemini', pos: 'top-1/3 right-[4%] float-tile-fast' }
+                ];
+                backdrop.innerHTML = bgItems.map(item => {
+                    const svc = SERVICES.find(s => s.id === item.id);
+                    if (!svc) return '';
+                    return `
+                        <div class="absolute ${item.pos} w-14 h-14 rounded-2xl ${svc.bgStyle} flex items-center justify-center shadow-2xl">
+                            ${BRAND_LOGOS[svc.id] || ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const quickApps = document.getElementById('hero-quick-apps');
+            if (quickApps) {
+                const quickIds = ['sweettv', 'megogo', 'youtube', 'chatgpt'];
+                quickApps.innerHTML = quickIds.map(id => {
+                    const svc = SERVICES.find(s => s.id === id);
+                    if (!svc) return '';
+                    return `
+                        <button type="button" onclick="applyPreset(['${svc.id}'])" class="bg-navy-950/90 hover:border-sky-400/60 border border-white/10 rounded-xl p-2 flex flex-col items-center gap-1.5 transition-all">
+                            <span class="w-9 h-9 rounded-xl ${svc.bgStyle} flex items-center justify-center overflow-hidden">
+                                ${BRAND_LOGOS[svc.id] || ''}
+                            </span>
+                            <span class="text-[10px] font-bold text-white truncate w-full text-center">${svc.name.split(' ')[0]}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        /* ===================================================================== */
+        /* ВІДОБРАЖЕННЯ РЕКЛАМНИХ / ПАРТНЕРСЬКИХ БЛОКІВ                          */
+        /* ===================================================================== */
+        function renderPublicAds() {
+            const topSlot = document.getElementById('promo-slot-top');
+            const bottomSlot = document.getElementById('promo-slot-bottom');
+            const topAds = adsList.filter(a => a.active && a.slot === 'top');
+            const bottomAds = adsList.filter(a => a.active && a.slot === 'bottom');
+
+            const buildAdCard = (ad) => `
+                <div class="glass-card rounded-3xl p-4 sm:p-5 border-amber-400/30 bg-gradient-to-r from-navy-900/95 via-[#102042] to-navy-900/95 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+                            <span>⭐ Рекомендація / Партнерська пропозиція</span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-black text-white">${ad.title}</h3>
+                        <p class="text-xs text-slate-300">${ad.desc}</p>
+                    </div>
+                    <a href="${ad.url}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shrink-0 text-center shadow-lg shadow-amber-500/20 transition-all">
+                        ${ad.btnText || 'Детальніше →'}
+                    </a>
+                </div>
+            `;
+
+            if (topSlot) {
+                topSlot.innerHTML = topAds.length ? `<div class="space-y-3">${topAds.map(buildAdCard).join('')}</div>` : '';
+            }
+            if (bottomSlot) {
+                bottomSlot.innerHTML = bottomAds.length ? `<div class="space-y-3">${bottomAds.map(buildAdCard).join('')}</div>` : '';
+            }
+        }
+
+        function openAdsManagerModal() {
+            renderAdsAdminList();
+            document.getElementById('ads-modal').classList.remove('hidden');
+        }
+
+        function renderAdsAdminList() {
+            const container = document.getElementById('ads-admin-list');
+            if (!container) return;
+            if (adsList.length === 0) {
+                container.innerHTML = `<div class="text-center py-4 text-slate-400">Поки немає рекламних блоків. Додайте перший вище!</div>`;
+                return;
+            }
+            container.innerHTML = adsList.map((ad, idx) => `
+                <div class="bg-navy-950/90 border border-white/10 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+                    <div class="min-w-[200px] flex-1">
+                        <div class="font-bold text-white">${ad.title}</div>
+                        <div class="text-[11px] text-slate-400">Позиція: ${ad.slot === 'top' ? 'Верхній банер' : 'Нижній банер'} • Дохід: <strong class="text-amber-300">+${ad.income} грн</strong></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="toggleAdActive(${idx})" class="px-2.5 py-1.5 rounded-lg font-bold ${ad.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
+                            ${ad.active ? 'Увімкнено' : 'Вимкнено'}
+                        </button>
+                        <button type="button" onclick="deleteAd(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 font-bold">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addNewAd() {
+            const title = document.getElementById('ad-title').value.trim();
+            const desc = document.getElementById('ad-desc').value.trim();
+            const url = document.getElementById('ad-url').value.trim();
+            const slot = document.getElementById('ad-slot').value;
+            const btnText = document.getElementById('ad-btn-text').value.trim() || 'Перейти →';
+            const income = Math.max(0, Number(document.getElementById('ad-income').value) || 0);
+
+            if (!title || !desc || !url) {
+                showToast('Заповніть заголовок, опис та посилання реклами!');
+                return;
+            }
+
+            adsList.unshift({
+                id: 'AD-' + Date.now(),
+                slot,
+                title,
+                desc,
+                url,
+                btnText,
+                income,
+                active: true
+            });
+            saveState();
+            renderPublicAds();
+            renderAdsAdminList();
+            renderCrm();
+            document.getElementById('ad-title').value = '';
+            document.getElementById('ad-desc').value = '';
+            document.getElementById('ad-url').value = '';
+            showToast('Рекламний блок опубліковано на сайті!');
+        }
+
+        function toggleAdActive(idx) {
+            adsList[idx].active = !adsList[idx].active;
+            saveState();
+            renderPublicAds();
+            renderAdsAdminList();
+            renderCrm();
+        }
+
+        function deleteAd(idx) {
+            adsList.splice(idx, 1);
+            saveState();
+            renderPublicAds();
+            renderAdsAdminList();
+            renderCrm();
+            showToast('Рекламний блок видалено');
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition-all';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 hover:bg-navy-800 border border-white/10 transition-all';
+                }
+            });
+            renderServices();
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            const query = (document.getElementById('service-search')?.value || '').toLowerCase().trim();
+            if (!grid) return;
+
+            const filtered = SERVICES.filter(s => {
+                const matchCat = currentCategory === 'all' || s.cat === currentCategory;
+                const matchQuery = !query || s.name.toLowerCase().includes(query) || s.connectLabel.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="sm:col-span-2 xl:col-span-3 glass-card rounded-2xl p-6 text-center text-xs text-slate-400">За вашим запитом сервісів не знайдено. Очистіть рядок пошуку або оберіть «Усі сервіси».</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(s => {
+                const isSelected = selectedIds.includes(s.id);
+                const savePct = Math.round((1 - s.price / s.official) * 100);
+                const logoHtml = BRAND_LOGOS[s.id] || `<i data-lucide="sparkles" class="w-5 h-5 text-white"></i>`;
+                return `
+                    <div onclick="toggleService('${s.id}')" class="service-card ${isSelected ? 'selected' : ''} rounded-2xl p-4 cursor-pointer flex flex-col justify-between gap-3.5 select-none">
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="w-12 h-12 rounded-2xl ${s.bgStyle} flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+                                    ${logoHtml}
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-[10px] font-extrabold text-sky-300 border border-sky-400/25">${s.badge}</span>
+                            </div>
+
+                            <div>
+                                <h3 class="font-extrabold text-white text-sm leading-snug">${s.name}</h3>
+                                <p class="text-[11px] text-slate-300/90 mt-1.5 leading-relaxed line-clamp-2">${s.desc || ''}</p>
+                                <div class="text-[11px] text-emerald-300/90 mt-2 flex items-center gap-1 font-medium">
+                                    <i data-lucide="check" class="w-3 h-3 text-emerald-400 shrink-0"></i>
+                                    <span>${s.connectLabel}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/10 flex items-end justify-between gap-2">
+                            <div>
+                                <div class="text-[11px] text-slate-500 line-through">${s.official} грн/міс</div>
+                                <div class="text-lg font-black text-white leading-none">${s.price} <span class="text-xs font-bold text-slate-300">грн/міс</span></div>
+                            </div>
+                            <div class="flex flex-col items-end gap-1.5">
+                                <span class="text-[10px] font-extrabold text-emerald-400">−${savePct}%</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="event.stopPropagation(); directServiceInquiry('${s.id}')" title="Написати менеджеру в 1 клік щодо ${s.name}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 transition-all">
+                                        В TG
+                                    </button>
+                                    <span class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${isSelected ? 'bg-emerald-500 text-slate-950' : 'bg-white/5 text-slate-200 border border-white/10'}">
+                                        ${isSelected ? '✓ У кошику' : '+ Обрати'}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function directServiceInquiry(id) {
+            const svc = SERVICES.find(s => s.id === id);
+            if (!svc) return;
+            const text = encodeURIComponent(
+                `Добрий день! Хочу підключити підписку «${svc.name}» (${svc.price} грн/міс) з сайту ПРОФЕСІОНАЛ. Підкажіть, будь ласка, як швидко можна оформити?`
+            );
+            window.open(`https://t.me/${settings.tgUsername}?text=${text}`, '_blank');
+        }
+
+        function toggleService(id) {
+            if (selectedIds.includes(id)) {
+                selectedIds = selectedIds.filter(item => item !== id);
+            } else {
+                selectedIds.push(id);
+            }
+            renderServices();
+            updateCalculator();
+        }
+
+        function applyPreset(ids) {
+            selectedIds = [...ids];
+            renderServices();
+            updateCalculator();
+            document.getElementById('calculator-box')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            showToast('Обрані сервіси додано до кошика!');
+        }
+
+        function clearSelection() {
+            selectedIds = [];
+            renderServices();
+            updateCalculator();
+        }
+
+        function setDuration(months) {
+            selectedMonths = months;
+            document.querySelectorAll('.dur-btn').forEach(btn => {
+                if (Number(btn.dataset.months) === months) {
+                    btn.className = 'dur-btn py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950';
+                } else {
+                    btn.className = 'dur-btn py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10';
+                }
+            });
+            updateCalculator();
+        }
+
+        function getCalculation() {
+            const chosen = SERVICES.filter(s => selectedIds.includes(s.id));
+            const baseSum = chosen.reduce((sum, s) => sum + s.price, 0) * selectedMonths;
+            const officialSum = chosen.reduce((sum, s) => sum + s.official, 0) * selectedMonths;
+            const baseCost = chosen.reduce((sum, s) => sum + s.cost, 0) * selectedMonths;
+
+            let comboPct = 0;
+            if (chosen.length >= 4) comboPct = 0.15;
+            else if (chosen.length >= 2) comboPct = 0.10;
+
+            let durationPct = 0;
+            if (selectedMonths === 3) durationPct = 0.05;
+            else if (selectedMonths === 6) durationPct = 0.10;
+            else if (selectedMonths === 12) durationPct = 0.15;
+
+            const totalDiscountPct = Math.min(0.25, comboPct + durationPct);
+            const rawDiscount = Math.round(baseSum * totalDiscountPct);
+            const minSafeTotal = Math.round(baseCost * 1.15);
+            const finalTotal = Math.max(minSafeTotal, baseSum - rawDiscount);
+            const discountAmount = Math.max(0, baseSum - finalTotal);
+            const savings = Math.max(0, officialSum - finalTotal);
+            const profit = Math.max(0, finalTotal - baseCost);
+
+            return { chosen, officialSum, baseSum, totalDiscountPct, discountAmount, finalTotal, savings, baseCost, profit };
+        }
+
+        function updateCalculator() {
+            const calc = getCalculation();
+            const listEl = document.getElementById('selected-list');
+
+            if (calc.chosen.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">Оберіть підписку з каталогу зліва</div>`;
+            } else {
+                listEl.innerHTML = calc.chosen.map(s => `
+                    <div class="flex items-center justify-between gap-2 bg-navy-950/80 border border-white/10 rounded-xl px-3 py-2 text-xs">
+                        <div class="truncate">
+                            <div class="font-bold text-white truncate">${s.name}</div>
+                            <div class="text-[10px] text-slate-400">${s.price * selectedMonths} грн за ${selectedMonths} міс.</div>
+                        </div>
+                        <button type="button" onclick="toggleService('${s.id}')" class="text-slate-400 hover:text-rose-400 p-1 shrink-0" title="Прибрати">✕</button>
+                    </div>
+                `).join('');
+            }
+
+            const upsellBox = document.getElementById('upsell-box');
+            const upsellTitle = document.getElementById('upsell-title');
+            const upsellSuggestions = document.getElementById('upsell-suggestions');
+            if (calc.chosen.length === 1 || calc.chosen.length === 3) {
+                upsellBox.classList.remove('hidden');
+                upsellTitle.textContent = calc.chosen.length === 1
+                    ? 'Додайте ще 1 сервіс — отримайте -10% на весь кошик!'
+                    : 'Додайте ще 1 сервіс — отримайте максимальні -15%!';
+                const suggestions = SERVICES.filter(s => !selectedIds.includes(s.id)).slice(0, 3);
+                upsellSuggestions.innerHTML = suggestions.map(s => `
+                    <button type="button" onclick="toggleService('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-200 hover:text-slate-950 text-[11px] font-bold transition-all">
+                        + ${s.name.split(' ')[0]} (${s.price} грн)
+                    </button>
+                `).join('');
+            } else {
+                upsellBox.classList.add('hidden');
+            }
+
+            document.getElementById('calc-official').textContent = `${calc.officialSum} грн`;
+            document.getElementById('calc-total').textContent = `${calc.finalTotal} грн`;
+            document.getElementById('calc-savings').textContent = `${calc.savings} грн`;
+
+            const discRow = document.getElementById('calc-discount-row');
+            if (calc.discountAmount > 0) {
+                discRow.classList.remove('hidden');
+                document.getElementById('calc-discount-label').textContent = `Бонус-знижка (-${Math.round((calc.discountAmount / calc.baseSum) * 100)}%):`;
+                document.getElementById('calc-discount-val').textContent = `-${calc.discountAmount} грн`;
+            } else {
+                discRow.classList.add('hidden');
+            }
+
+            document.getElementById('mob-count').textContent = calc.chosen.length;
+            document.getElementById('mob-savings').textContent = `${calc.savings} грн`;
+            document.getElementById('mob-total').textContent = `${calc.finalTotal} грн`;
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openCheckoutModal() {
+            const calc = getCalculation();
+            if (calc.chosen.length === 0) {
+                showToast('Спочатку оберіть хоча б одну підписку!');
+                return;
+            }
+
+            document.getElementById('modal-months').textContent = selectedMonths;
+            document.getElementById('modal-services-summary').textContent = calc.chosen.map(s => s.name).join(' + ');
+            document.getElementById('modal-total-amount').textContent = `${calc.finalTotal} грн`;
+
+            const types = [...new Set(calc.chosen.map(s => s.connectType))];
+            const hints = [];
+            if (types.includes('google')) hints.push('📧 Для Google/YouTube вкажіть вашу пошту <b>@gmail.com</b> — прийде офіційне запрошення.');
+            if (types.includes('phone')) hints.push('📱 Для ТБ-сервісів (Sweet.TV, MEGOGO та ін.) вкажіть <b>номер телефону</b>.');
+            if (types.includes('apple')) hints.push('🍎 Для Apple вкажіть пошту вашого <b>Apple ID</b>.');
+            if (types.includes('profile')) hints.push('🎬 Для Netflix 4K ви отримаєте <b>окремий профіль з PIN-кодом</b>.');
+            if (types.includes('account')) hints.push('🔑 Вкажіть вашу <b>пошту або нік</b> для активації доступу.');
+
+            document.getElementById('modal-connection-hint').innerHTML = hints.join('<br>');
+
+            const savedRef = localStorage.getItem('prof_incoming_ref');
+            if (savedRef && !document.getElementById('order-referrer').value) {
+                document.getElementById('order-referrer').value = savedRef;
+            }
+            if (activeClient) {
+                if (activeClient.name && !document.getElementById('order-name').value) document.getElementById('order-name').value = activeClient.name;
+                if (activeClient.contact && !document.getElementById('order-contact').value) document.getElementById('order-contact').value = activeClient.contact;
+            }
+
+            selectPayMethod('mono');
+            document.getElementById('checkout-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add('hidden');
+        }
+
+        function selectPayMethod(method) {
+            currentPayMethod = method;
+            ['mono', 'card', 'usdt'].forEach(m => {
+                const btn = document.getElementById(`pay-tab-${m}`);
+                if (m === method) {
+                    btn.className = 'pay-tab py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950';
+                } else {
+                    btn.className = 'pay-tab py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10';
+                }
+            });
+
+            const titleEl = document.getElementById('pay-details-title');
+            const valEl = document.getElementById('pay-details-value');
+            const linkEl = document.getElementById('pay-direct-link');
+
+            if (method === 'mono') {
+                titleEl.textContent = 'Посилання на Монобанк Банку:';
+                valEl.textContent = settings.monoJar;
+                linkEl.href = settings.monoJar;
+                linkEl.classList.remove('hidden');
+            } else if (method === 'card') {
+                titleEl.textContent = 'Номер картки для переказу:';
+                valEl.textContent = settings.cardNumber;
+                linkEl.classList.add('hidden');
+            } else {
+                titleEl.textContent = 'Адреса гаманця USDT (мережа TRC20):';
+                valEl.textContent = settings.usdtAddress;
+                linkEl.classList.add('hidden');
+            }
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
+        function copyPayDetails() {
+            const val = document.getElementById('pay-details-value').textContent;
+            copyTextFallback(val);
+            showToast('Реквізити скопійовано!');
+        }
+
+        async function submitOrder() {
+            const name = document.getElementById('order-name').value.trim();
+            const contact = document.getElementById('order-contact').value.trim();
+            const targetAccount = document.getElementById('order-target-account').value.trim();
+            const referrer = document.getElementById('order-referrer').value.trim();
+
+            if (!name || !contact || !targetAccount) {
+                showToast('Заповніть імʼя, Telegram для звʼязку та акаунт/номер підключення!');
+                return;
+            }
+
+            const calc = getCalculation();
+            const endDate = new Date(Date.now() + selectedMonths * 30 * 86400000).toISOString().split('T')[0];
+            const newOrder = {
+                id: 'ORD-' + Math.floor(100 + Math.random() * 900),
+                name,
+                contact,
+                targetAccount,
+                services: calc.chosen.map(s => s.name),
+                months: selectedMonths,
+                revenue: calc.finalTotal,
+                cost: calc.baseCost,
+                profit: calc.profit,
+                endDate,
+                delivered: false,
+                referrer
+            };
+
+            orders.unshift(newOrder);
+            activeClient = { name, contact };
+            saveState();
+            updateClientNavLabel();
+
+            if (settings.botToken && settings.chatId) {
+                const msg =
+                    `🔥 НОВЕ ЗАМОВЛЕННЯ (${newOrder.id})\n` +
+                    `👤 Клієнт: ${name} (${contact})\n` +
+                    `🎯 Акаунт/Номер: ${targetAccount}\n` +
+                    `📦 Підписки (${selectedMonths} міс.): ${newOrder.services.join(', ')}\n` +
+                    `💳 Оплата (${currentPayMethod.toUpperCase()}): ${calc.finalTotal} грн\n` +
+                    `📈 Чистий прибуток: +${calc.profit} грн` +
+                    (referrer ? `\n🎁 Реферал: ${referrer}` : '');
+
+                try {
+                    await fetch(`https://api.telegram.org/bot${settings.botToken}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ chat_id: settings.chatId, text: msg })
+                    });
+                } catch (e) {}
+            }
+
+            if (settings.webhookUrl) {
+                try {
+                    await fetch(settings.webhookUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ event: 'new_order', payMethod: currentPayMethod, order: newOrder })
+                    });
+                } catch (e) {}
+            }
+
+            closeModal('checkout-modal');
+            showToast('Заявку прийнято! Відкриваємо чат для підтвердження...');
+
+            const tgText = encodeURIComponent(
+                `Добрий день! Оформив замовлення ${newOrder.id} на сайті ПРОФЕСІОНАЛ:\n` +
+                `• Підписки (${selectedMonths} міс.): ${newOrder.services.join(', ')}\n` +
+                `• Куди підключаємо: ${targetAccount}\n` +
+                `• Сума оплати: ${calc.finalTotal} грн (${currentPayMethod.toUpperCase()})`
+            );
+            setTimeout(() => {
+                window.open(`https://t.me/${settings.tgUsername}?text=${tgText}`, '_blank');
+            }, 600);
+        }
+
+        function quickOrderViaTelegram() {
+            const calc = getCalculation();
+            if (calc.chosen.length === 0) {
+                showToast('Оберіть хоча б одну підписку!');
+                return;
+            }
+            const tgText = encodeURIComponent(
+                `Добрий день! Хочу швидко підключити з сайту ПРОФЕСІОНАЛ:\n` +
+                `• Підписки (${selectedMonths} міс.): ${calc.chosen.map(s => s.name).join(', ')}\n` +
+                `• Орієнтовна сума: ${calc.finalTotal} грн (економія ${calc.savings} грн)`
+            );
+            window.open(`https://t.me/${settings.tgUsername}?text=${tgText}`, '_blank');
+        }
+
+        /* ===================================================================== */
+        /* РЕФЕРАЛЬНА ПРОГРАМА ТА КАБІНЕТ КЛІЄНТА                                */
+        /* ===================================================================== */
+        function checkIncomingReferral() {
+            const params = new URLSearchParams(window.location.search);
+            const ref = params.get('ref');
+            if (ref) {
+                const cleanRef = ref.startsWith('@') ? ref : '@' + ref;
+                localStorage.setItem('prof_incoming_ref', cleanRef);
+                const banner = document.getElementById('ref-welcome-banner');
+                const nameEl = document.getElementById('ref-welcome-name');
+                if (banner && nameEl) {
+                    nameEl.textContent = cleanRef;
+                    banner.classList.remove('hidden');
+                }
+            }
+        }
+
+        function updateReferralPreview() {
+            const input = document.getElementById('ref-my-nick');
+            const out = document.getElementById('ref-generated-link');
+            if (!input || !out) return;
+            const nick = input.value.trim().replace(/^@/, '') || 'your_nick';
+            const baseUrl = window.location.origin + window.location.pathname;
+            out.value = `${baseUrl}?ref=${encodeURIComponent(nick)}`;
+        }
+
+        function copyReferralLink() {
+            const out = document.getElementById('ref-generated-link');
+            if (!out) return;
+            copyTextFallback(out.value);
+            showToast('Реферальне посилання скопійовано!');
+        }
+
+        function updateClientNavLabel() {
+            const label = document.getElementById('client-nav-label');
+            if (!label) return;
+            label.textContent = activeClient && activeClient.name ? activeClient.name : 'Мої підписки';
+        }
+
+        function openClientPortal() {
+            switchView('client');
+        }
+
+        function loginOrRegisterClient() {
+            const nameInput = document.getElementById('client-login-name').value.trim();
+            const contactInput = document.getElementById('client-login-contact').value.trim();
+            if (!contactInput) {
+                showToast('Введіть ваш Telegram-нік або номер телефону!');
+                return;
+            }
+            const norm = contactInput.toLowerCase().replace(/^@/, '');
+            const existing = orders.find(o => o.contact.toLowerCase().replace(/^@/, '') === norm);
+            const resolvedName = nameInput || (existing ? existing.name : 'Клієнт');
+
+            activeClient = { name: resolvedName, contact: contactInput };
+            saveState();
+            updateClientNavLabel();
+            renderClientPortal();
+            showToast('Ви увійшли в кабінет підписок!');
+        }
+
+        function logoutClient() {
+            activeClient = null;
+            saveState();
+            updateClientNavLabel();
+            renderClientPortal();
+            showToast('Ви вийшли з кабінету клієнта');
+        }
+
+        function openDirectMessageToOwner() {
+            const who = activeClient ? `${activeClient.name} (${activeClient.contact})` : 'Клієнт сайту';
+            const text = encodeURIComponent(`Добрий день! Пишу з сайту ПРОФЕСІОНАЛ (${who}). Підкажіть, будь ласка, щодо підключення підписки.`);
+            window.open(`https://t.me/${settings.tgUsername}?text=${text}`, '_blank');
+        }
+
+        function addMoreSubscriptionFromClient() {
+            switchView('store');
+            document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
+            showToast('Оберіть додаткові підписки у каталозі!');
+        }
+
+        function renderClientPortal() {
+            const authCard = document.getElementById('client-auth-card');
+            const dashCard = document.getElementById('client-dashboard-card');
+            if (!authCard || !dashCard) return;
+
+            if (!activeClient || !activeClient.contact) {
+                authCard.classList.remove('hidden');
+                dashCard.classList.add('hidden');
+                return;
+            }
+
+            authCard.classList.add('hidden');
+            dashCard.classList.remove('hidden');
+
+            document.getElementById('client-profile-title').textContent = `Вітаємо, ${activeClient.name}!`;
+            document.getElementById('client-profile-subtitle').textContent = `Ваш контакт: ${activeClient.contact}`;
+
+            const normContact = activeClient.contact.toLowerCase().replace(/^@/, '');
+            const matched = orders.filter(o => o.contact.toLowerCase().replace(/^@/, '') === normContact);
+            const listEl = document.getElementById('client-subscriptions-list');
+            const today = new Date();
+
+            if (matched.length === 0) {
+                listEl.innerHTML = `
+                    <div class="sm:col-span-2 lg:col-span-3 bg-navy-950/80 border border-white/10 rounded-2xl p-6 text-center space-y-3">
+                        <div class="text-sm font-bold text-white">У вас поки немає оформлених підписок за цим контактом</div>
+                        <p class="text-xs text-slate-400">Оберіть потрібні сервіси на вітрині — після оформлення вони одразу зʼявляться тут із таймером терміну дії.</p>
+                        <button type="button" onclick="addMoreSubscriptionFromClient()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">
+                            Перейти до каталогу підписок →
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = matched.map(o => {
+                const daysLeft = Math.ceil((new Date(o.endDate) - today) / 86400000);
+                const badge = daysLeft < 0
+                    ? `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[11px] font-bold">Завершилась</span>`
+                    : daysLeft <= 5
+                        ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[11px] font-bold">Залишилось ${daysLeft} дн.</span>`
+                        : `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[11px] font-bold">Активна • ${daysLeft} дн.</span>`;
+
+                return `
+                    <div class="bg-navy-950/90 border border-white/10 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-mono text-slate-400">${o.id}</span>
+                            ${badge}
+                        </div>
+                        <div class="text-sm font-bold text-white leading-snug">${o.services.join(', ')}</div>
+                        <div class="text-xs text-slate-400 space-y-1">
+                            <div>Акаунт/Номер: <strong class="text-emerald-300">${o.targetAccount}</strong></div>
+                            <div>Діє до: <strong class="text-white">${o.endDate}</strong></div>
+                        </div>
+                        <button type="button" onclick="addMoreSubscriptionFromClient()" class="w-full py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+                            + Додати або продовжити
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function switchView(view) {
+            const storeView = document.getElementById('store-view');
+            const clientView = document.getElementById('client-view');
+            const crmView = document.getElementById('crm-view');
+            const btnStore = document.getElementById('btn-store-view');
+            const btnCrm = document.getElementById('btn-crm-view');
+            const mobileBar = document.getElementById('mobile-sticky-bar');
+
+            storeView.classList.add('hidden');
+            clientView.classList.add('hidden');
+            crmView.classList.add('hidden');
+
+            if (view === 'crm') {
+                crmView.classList.remove('hidden');
+                btnStore.classList.remove('hidden');
+                btnCrm.classList.add('hidden');
+                mobileBar.classList.add('hidden');
+                renderCrm();
+            } else if (view === 'client') {
+                clientView.classList.remove('hidden');
+                btnStore.classList.remove('hidden');
+                btnCrm.classList.remove('hidden');
+                mobileBar.classList.add('hidden');
+                renderClientPortal();
+            } else {
+                storeView.classList.remove('hidden');
+                btnStore.classList.add('hidden');
+                btnCrm.classList.remove('hidden');
+                mobileBar.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openPinModal() {
+            document.getElementById('pin-input').value = '';
+            document.getElementById('pin-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('pin-input').focus(), 100);
+        }
+
+        function verifyPin() {
+            const entered = document.getElementById('pin-input').value.trim();
+            if (entered === String(settings.pin)) {
+                closeModal('pin-modal');
+                switchView('crm');
+                showToast('Доступ дозволено!');
+            } else {
+                showToast('Невірний PIN-код!');
+            }
+        }
+
+        function moveOrderRow(fromIdx, toIdx) {
+            if (toIdx < 0 || toIdx >= orders.length || fromIdx === toIdx) return;
+            const [moved] = orders.splice(fromIdx, 1);
+            orders.splice(toIdx, 0, moved);
+            saveState();
+            renderCrm();
+        }
+
+        function toggleOrderDelivered(idx) {
+            orders[idx].delivered = !orders[idx].delivered;
+            saveState();
+            renderCrm();
+            showToast(orders[idx].delivered ? 'Позначено як підключено!' : 'Позначено як очікує видачі');
+        }
+
+        function copyClientInstruction(idx) {
+            const o = orders[idx];
+            const msg =
+                `Привіт, ${o.name}! Ваш доступ (${o.services.join(', ')}) підключено на ${o.targetAccount}.\n` +
+                `Підписка активна до ${o.endDate}. Перевірте, будь ласка, роботу сервісу — якщо будуть питання, пишіть сюди!`;
+            copyTextFallback(msg);
+            showToast('Готовий текст видачі доступу скопійовано!');
+        }
+
+        function deleteOrder(idx) {
+            orders.splice(idx, 1);
+            saveState();
+            renderCrm();
+            showToast('Запис видалено');
+        }
+
+        function openManualOrderModal() {
+            document.getElementById('manual-order-modal').classList.remove('hidden');
+        }
+
+        function saveManualOrder() {
+            const name = document.getElementById('man-name').value.trim();
+            const contact = document.getElementById('man-contact').value.trim();
+            const target = document.getElementById('man-target').value.trim();
+            const service = document.getElementById('man-service').value.trim();
+            const months = Math.max(1, Number(document.getElementById('man-months').value) || 1);
+            const revenue = Math.max(0, Number(document.getElementById('man-rev').value) || 0);
+            const cost = Math.max(0, Number(document.getElementById('man-cost').value) || 0);
+
+            if (!name || !contact || !target || !service) {
+                showToast('Заповніть усі обовʼязкові поля!');
+                return;
+            }
+
+            orders.unshift({
+                id: 'ORD-' + Math.floor(100 + Math.random() * 900),
+                name,
+                contact,
+                targetAccount: target,
+                services: [service],
+                months,
+                revenue,
+                cost,
+                profit: Math.max(0, revenue - cost),
+                endDate: new Date(Date.now() + months * 30 * 86400000).toISOString().split('T')[0],
+                delivered: true,
+                referrer: ''
+            });
+            saveState();
+            closeModal('manual-order-modal');
+            renderCrm();
+            showToast('Клієнта додано до вашого обліку!');
+        }
+
+        function openTariffsEditorModal() {
+            const container = document.getElementById('tariffs-editor-list');
+            container.innerHTML = SERVICES.map(s => {
+                const minAfterMaxDisc = Math.round(s.price * 0.75);
+                const worstProfit = minAfterMaxDisc - s.cost;
+                const statusBadge = worstProfit > 0
+                    ? `<span class="text-emerald-400 font-bold">+${worstProfit}..+${s.price - s.cost} грн</span>`
+                    : `<span class="text-rose-400 font-bold">Увага: низька маржа</span>`;
+                return `
+                    <div class="bg-navy-950/90 border border-white/10 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+                        <div class="min-w-[180px] flex-1">
+                            <div class="font-bold text-white">${s.name}</div>
+                            <div class="text-[11px] text-slate-400">Чистий заробіток: ${statusBadge}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div>
+                                <label class="block text-[10px] text-slate-400">Ціна клієнту</label>
+                                <input type="number" id="edit-price-${s.id}" value="${s.price}" class="w-20 bg-navy-900 border border-white/15 rounded-lg px-2 py-1 text-white font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400">Собівартість</label>
+                                <input type="number" id="edit-cost-${s.id}" value="${s.cost}" class="w-20 bg-navy-900 border border-white/15 rounded-lg px-2 py-1 text-amber-300 font-bold">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('tariffs-modal').classList.remove('hidden');
+        }
+
+        function saveCustomTariffs() {
+            const custom = {};
+            SERVICES.forEach(s => {
+                const p = Math.max(1, Number(document.getElementById(`edit-price-${s.id}`)?.value) || s.price);
+                const c = Math.max(0, Number(document.getElementById(`edit-cost-${s.id}`)?.value) || s.cost);
+                custom[s.id] = { price: p, cost: c };
+            });
+            localStorage.setItem('prof_custom_tariffs_v1', JSON.stringify(custom));
+            SERVICES = loadServicesWithCustomTariffs();
+            renderServices();
+            updateCalculator();
+            closeModal('tariffs-modal');
+            showToast('Нові ціни та собівартість збережено!');
+        }
+
+        function resetCustomTariffs() {
+            localStorage.removeItem('prof_custom_tariffs_v1');
+            SERVICES = loadServicesWithCustomTariffs();
+            renderHeroLiveCheck();
+            renderServices();
+            updateCalculator();
+            closeModal('tariffs-modal');
+            showToast('Стандартні тарифи відновлено!');
+        }
+
+        function triggerCrmImport() {
+            document.getElementById('crm-import-input')?.click();
+        }
+
+        function importCrmBackup(event) {
+            const file = event.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    if (parsed.settings) settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+                    if (Array.isArray(parsed.orders)) orders = parsed.orders;
+                    if (Array.isArray(parsed.adsList)) adsList = parsed.adsList;
+                    saveState();
+                    renderSocialChannels();
+                    renderPublicAds();
+                    renderCrm();
+                    showToast('Резервну копію успішно відновлено!');
+                } catch (err) {
+                    showToast('Не вдалося прочитати файл копії');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function exportCrmBackup() {
+            const backup = JSON.stringify({ date: new Date().toISOString(), settings, orders, adsList }, null, 2);
+            const blob = new Blob([backup], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `profesional-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Резервну копію бази завантажено!');
+        }
+
+        function renderCrm() {
+            const totalRev = orders.reduce((s, o) => s + o.revenue, 0);
+            const totalCost = orders.reduce((s, o) => s + o.cost, 0);
+            const ordersProfit = orders.reduce((s, o) => s + o.profit, 0);
+            const adsProfit = adsList.reduce((s, a) => s + (Number(a.income) || 0), 0);
+            const totalProfit = ordersProfit + adsProfit;
+            const avgMarginPct = totalRev > 0 ? Math.round((ordersProfit / totalRev) * 100) : 45;
+
+            document.getElementById('crm-total-revenue').textContent = `${totalRev} грн`;
+            document.getElementById('crm-total-cost').textContent = `${totalCost} грн`;
+            document.getElementById('crm-total-profit').textContent = `+${totalProfit} грн`;
+            document.getElementById('crm-ads-bonus-sub').textContent = `З них реклама: +${adsProfit} грн`;
+            document.getElementById('crm-margin-health').textContent = `+${avgMarginPct}% маржа`;
+
+            const tbody = document.getElementById('crm-table-body');
+            const today = new Date();
+
+            tbody.innerHTML = orders.map((o, idx) => {
+                const daysLeft = Math.ceil((new Date(o.endDate) - today) / 86400000);
+                let rowBg = '';
+                let dateBadge = `<span class="text-slate-300 font-semibold">${o.endDate}</span>`;
+                if (daysLeft < 0) {
+                    rowBg = 'bg-rose-950/25';
+                    dateBadge = `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold">${o.endDate} (Прострочено)</span>`;
+                } else if (daysLeft <= 3) {
+                    rowBg = 'bg-amber-950/25';
+                    dateBadge = `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">${o.endDate} (${daysLeft} дн.)</span>`;
+                }
+
+                const cleanContact = o.contact.replace(/^@/, '');
+                const remindText = encodeURIComponent(`Привіт, ${o.name}! Нагадуємо, що термін вашої підписки (${o.services.join(', ')}) закінчується ${o.endDate}. Бажаєте продовжити зі знижкою?`);
+
+                return `
+                    <tr draggable="true"
+                        ondragstart="draggedOrderIndex=${idx}; this.classList.add('dragging')"
+                        ondragover="event.preventDefault(); this.classList.add('drag-over')"
+                        ondragleave="this.classList.remove('drag-over')"
+                        ondragend="this.classList.remove('dragging'); document.querySelectorAll('.crm-draggable-row').forEach(r=>r.classList.remove('drag-over'))"
+                        ondrop="event.preventDefault(); this.classList.remove('drag-over'); if(draggedOrderIndex!==null && draggedOrderIndex!==${idx}){ moveOrderRow(draggedOrderIndex, ${idx}); draggedOrderIndex=null; }"
+                        class="crm-draggable-row ${rowBg} hover:bg-white/5 cursor-grab active:cursor-grabbing">
+                        <td class="py-3.5 px-4">
+                            <div class="flex items-start gap-2">
+                                <div class="flex flex-col gap-0.5 pt-0.5 text-slate-400">
+                                    <button type="button" onclick="moveOrderRow(${idx}, ${idx - 1})" class="hover:text-emerald-400 px-1 leading-none" title="Вгору">▲</button>
+                                    <button type="button" onclick="moveOrderRow(${idx}, ${idx + 1})" class="hover:text-emerald-400 px-1 leading-none" title="Вниз">▼</button>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white">${o.name}</div>
+                                    <div class="text-emerald-400">TG: ${o.contact}</div>
+                                    <div class="text-[11px] text-slate-300 font-semibold mt-0.5">🎯 ${o.targetAccount || 'не вказано'}</div>
+                                    ${o.referrer ? `<div class="text-[10px] text-amber-400 mt-0.5">🎁 Запросив: ${o.referrer}</div>` : ''}
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 max-w-[210px]">
+                            <div class="text-slate-200 font-medium">${o.services.join(', ')}</div>
+                            <div class="text-[10px] text-slate-400">${o.months} міс. • ${o.id}</div>
+                        </td>
+                        <td class="py-3.5 px-4">${dateBadge}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-bold text-white">${o.revenue} грн</div>
+                            <div class="text-emerald-400 font-extrabold">+${o.profit} грн чистого</div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <button type="button" onclick="toggleOrderDelivered(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${o.delivered ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">
+                                ${o.delivered ? '✓ Підключено' : '⏳ Очікує видачі'}
+                            </button>
+                        </td>
+                        <td class="py-3.5 px-4 text-right space-x-1 whitespace-nowrap">
+                            <button type="button" onclick="copyClientInstruction(${idx})" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 font-bold" title="Скопіювати текст видачі">
+                                Інструкція
+                            </button>
+                            <a href="https://t.me/${cleanContact}?text=${remindText}" target="_blank" class="inline-block px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold" title="Написати в Telegram">
+                                TG
+                            </a>
+                            <button type="button" onclick="deleteOrder(${idx})" class="px-2 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 font-bold" title="Видалити">
+                                ✕
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openSettingsModal() {
+            document.getElementById('set-tg-username').value = settings.tgUsername;
+            document.getElementById('set-instagram').value = settings.instagram || '';
+            document.getElementById('set-tiktok').value = settings.tiktok || '';
+            document.getElementById('set-facebook').value = settings.facebook || '';
+            document.getElementById('set-gmail').value = settings.gmail || '';
+            document.getElementById('set-pin').value = settings.pin;
+            document.getElementById('set-mono').value = settings.monoJar;
+            document.getElementById('set-card').value = settings.cardNumber;
+            document.getElementById('set-usdt').value = settings.usdtAddress;
+            document.getElementById('set-bot-token').value = settings.botToken || '';
+            document.getElementById('set-chat-id').value = settings.chatId || '';
+            document.getElementById('set-webhook').value = settings.webhookUrl || '';
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function saveSettingsModal() {
+            settings.tgUsername = document.getElementById('set-tg-username').value.trim().replace(/^@/, '') || 'profesional_support';
+            settings.instagram = document.getElementById('set-instagram').value.trim();
+            settings.tiktok = document.getElementById('set-tiktok').value.trim();
+            settings.facebook = document.getElementById('set-facebook').value.trim();
+            settings.gmail = document.getElementById('set-gmail').value.trim();
+            settings.pin = document.getElementById('set-pin').value.trim() || '7777';
+            settings.monoJar = document.getElementById('set-mono').value.trim();
+            settings.cardNumber = document.getElementById('set-card').value.trim();
+            settings.usdtAddress = document.getElementById('set-usdt').value.trim();
+            settings.botToken = document.getElementById('set-bot-token').value.trim();
+            settings.chatId = document.getElementById('set-chat-id').value.trim();
+            settings.webhookUrl = document.getElementById('set-webhook').value.trim();
+            saveState();
+            renderSocialChannels();
+            closeModal('settings-modal');
+            showToast('Усі налаштування, соцмережі та контакти збережено!');
+        }
+
+        function initApp() {
+            if (window.Telegram && window.Telegram.WebApp) {
+                try {
+                    window.Telegram.WebApp.ready();
+                    window.Telegram.WebApp.expand();
+                } catch (e) {}
+            }
+            checkIncomingReferral();
+            updateReferralPreview();
+            updateClientNavLabel();
+            renderSocialChannels();
+            renderHeroVisuals();
+            renderPublicAds();
+            renderServices();
+            updateCalculator();
+            if (window.lucide) {
+                try { lucide.createIcons(); } catch (e) {}
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
